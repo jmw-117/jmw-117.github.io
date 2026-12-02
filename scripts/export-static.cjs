@@ -33,7 +33,7 @@ const html = `<!doctype html>
 const out = path.join(root, 'dist');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
-const assets = ['favicon.svg', 'iris.jpg', 'seb.jpg', 'imbalance.png', 'staffordshire-2.png', 'John_Wilson_CV.pdf', 'john-wilson.jpg', 'architecture.webp', '_headers'];
+const assets = ['favicon.svg', 'iris.jpg', 'seb.jpg', 'imbalance.png', 'staffordshire-2.png', 'John_Wilson_CV.pdf', 'john-wilson.jpg', 'architecture.webp', 'compass-profile.webp', 'compass-profile-mobile.webp', '_headers'];
 for (const file of assets) fs.copyFileSync(path.join(root, 'public', file), path.join(out, file));
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin}/</loc></url></urlset>\n`);

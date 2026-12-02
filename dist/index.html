@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>John Wilson | Resume</title><meta name="description" content="John Wilson's executive r�sum�: technology leadership, AI platform delivery, cloud architecture and hands-on software engineering.">
+<title>John Wilson | Resume</title><meta name="description" content="John Wilson’s executive résumé: technology leadership, AI platform delivery, cloud architecture and hands-on software engineering.">
 <link rel="canonical" href="https://jmw-117.github.io/"><meta property="og:title" content="John Wilson | Resume">
-<meta property="og:description" content="John Wilson's executive r�sum�: technology leadership, AI platform delivery, cloud architecture and hands-on software engineering."><meta property="og:type" content="website">
+<meta property="og:description" content="John Wilson’s executive résumé: technology leadership, AI platform delivery, cloud architecture and hands-on software engineering."><meta property="og:type" content="website">
 <meta property="og:url" content="https://jmw-117.github.io/"><meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://jmw-117.github.io/john-wilson.jpg"><meta property="og:image:alt" content="John Wilson">
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#0e1828">
@@ -14,9 +14,10 @@
   --available: #2f7118; --frame-neutral: #e6e3dc;
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --content: 1200px;
+  --content: 67.5rem;
   --text-body: 1.125rem; --text-role: 1.25rem;
-  --header-height: 6rem; --z-skip: 30;
+  --header-height: 4.75rem; --z-skip: 30;
+  --on-navy: #d3deea;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
   --space-20: 80px; --space-24: 96px;
@@ -34,21 +35,32 @@ h1, h2, h3, p { margin-top: 0; }
 a { color: inherit; text-decoration: none; text-underline-offset: 5px; }
 a:hover { text-decoration: underline; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 5px; border-radius: 2px; }
-.navy a:focus-visible, .graphite a:focus-visible { outline-color: var(--accent); }
+.navy :is(a, summary):focus-visible, .graphite a:focus-visible { outline-color: var(--accent); }
 .icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; }
-.site-header { border-bottom: 1px solid var(--line-dark); }
+.site-header { border-bottom: 1px solid var(--line); }
 .header { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.brand { font-size: 24px; font-weight: 600; letter-spacing: -.045em; }
+.brand { display: inline-flex; gap: var(--space-4); align-items: center; min-height: 44px; color: var(--navy); }
+.brand strong { font-size: 1.75rem; line-height: 1; letter-spacing: -.085em; }
+.brand span { padding-left: var(--space-4); border-left: 1px solid var(--line); font-size: .9375rem; }
 .header nav { display: flex; gap: var(--space-8); }
 .header nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-16); align-items: center; padding-block: var(--space-16) var(--space-24); }
-h1 { font-size: clamp(48px, 5.2vw, 76px); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; margin-bottom: var(--space-8); }
-h1 span, .contact h2 span { color: var(--accent); }
-.role-line { font-size: 19px; font-weight: 500; letter-spacing: -.02em; margin-bottom: var(--space-2); }
-.hero-description { font-size: 17px; color: #c4ceda; margin-bottom: var(--space-8); }
-.portrait-wrap { display: grid; justify-items: center; justify-self: center; }
-.portrait { --portrait-size: 210px; position: relative; width: calc(var(--portrait-size) * 1.25); height: calc(var(--portrait-size) * 1.25); animation: availability-arrive 800ms cubic-bezier(.2, .7, .2, 1) 160ms both; }
-.portrait::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--white); border-radius: 50%; pointer-events: none; opacity: 0; animation: availability-heartbeat 2400ms ease-out 1000ms infinite; }
+.hero {
+  display: grid;
+  grid-template-areas: "identity portrait" "copy portrait";
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-16);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.identity { grid-area: identity; align-self: end; }
+.eyebrow, .project-preview figcaption { font-family: var(--font-mono); }
+.eyebrow { font-size: .8125rem; font-weight: 600; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; color: var(--accent-ink); margin: 0; }
+.navy .eyebrow { color: var(--accent); }
+h1 { color: var(--navy); font-size: clamp(2.75rem, 1.5rem + 5.5vw, 5.75rem); font-weight: 625; line-height: 1.04; letter-spacing: -.065em; margin: var(--space-2) 0 var(--space-4); }
+.hero-copy { grid-area: copy; }
+.hero-description { max-width: 54ch; font-size: clamp(1.125rem, 1rem + .35vw, 1.3125rem); color: var(--muted); line-height: 1.55; margin-bottom: var(--space-6); }
+.portrait-wrap { grid-area: portrait; align-self: center; justify-self: end; }
+.portrait { --portrait-size: clamp(12rem, 21vw, 16.4rem); position: relative; width: var(--portrait-size); aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); animation: availability-arrive 800ms cubic-bezier(.2, .7, .2, 1) 160ms both; }
+.portrait::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--accent-ink); border-radius: 50%; pointer-events: none; opacity: 0; animation: availability-heartbeat 2400ms ease-out 1000ms infinite; }
 @keyframes availability-arrive {
   from { opacity: .5; transform: translateY(12px) scale(.94); }
   70% { opacity: 1; transform: translateY(0) scale(1.025); }
@@ -64,13 +76,11 @@ h1 span, .contact h2 span { color: var(--accent); }
 .portrait-photo { position: absolute; inset: 14%; display: block; width: 72%; height: 72%; object-fit: cover; object-position: center 42%; border-radius: 50%; }
 .portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait-label { font-family: var(--font-sans); font-size: 18px; font-weight: 700; letter-spacing: .7px; }
-.actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
-.button { display: inline-flex; justify-content: center; align-items: center; gap: var(--space-4); min-height: 52px; padding: var(--space-3) var(--space-6); border: 1px solid transparent; border-radius: var(--radius); font-size: 15px; font-weight: 600; transition: background-color var(--transition), border-color var(--transition); }
-.button:hover { text-decoration: none; }
-.primary { background: var(--white); color: var(--navy); }
-.primary:hover { background: #e4edf5; }
-.secondary { border-color: #9aaabd; color: var(--white); }
-.secondary:hover { background: #1c2b40; border-color: var(--white); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.button, .text-link { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; font-weight: 600; }
+.button { padding: var(--space-3) var(--space-6); background: var(--navy); color: var(--white); border-radius: var(--radius); transition: background-color var(--transition); }
+.button:hover { background: var(--accent-ink); text-decoration: none; }
+.actions .icon { width: 18px; height: 18px; }
 .section { padding-block: var(--space-24); }
 h2 { font-size: clamp(34px, 3.4vw, 46px); font-weight: 600; line-height: 1.16; letter-spacing: -.045em; margin-bottom: var(--space-12); }
 h2 span { color: var(--accent-ink); }
@@ -82,20 +92,30 @@ h2 span { color: var(--accent-ink); }
 .career-copy h3 { font-size: var(--text-role); font-weight: 600; line-height: 1.5; letter-spacing: -.015em; margin: 0 0 var(--space-2); }
 .career-copy p { font-size: var(--text-body); color: var(--muted); margin: 0; }
 .career-date { font-size: var(--text-body); color: var(--muted); margin: 0; text-align: right; }
-.expertise h2 { text-align: center; }
-.portfolio { border-bottom: 1px solid var(--line); }
-.project { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); }
-.project h3 { margin-bottom: var(--space-1); font-size: 24px; letter-spacing: -.025em; }
-.project-type, .project-stack { color: var(--accent-ink); }
-.project-copy { max-width: 65ch; }
-.project-copy > p { margin-bottom: var(--space-4); }
-.project-copy > p:not(.project-stack) { font-size: var(--text-body); color: var(--muted); }
-.project-links { display: flex; flex-wrap: wrap; gap: var(--space-6); }
-.project-links a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 600; text-decoration: underline; }
-.project-links a:hover { color: var(--accent-ink); }
+.project {
+  display: grid;
+  grid-template-areas: "brief preview" "note preview";
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: var(--space-4) clamp(2rem, 7vw, 5.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+.project-copy { grid-area: brief; }
+.project h2 { max-width: 12ch; font-size: clamp(2.5rem, 1.75rem + 2vw, 3.75rem); font-weight: 600; line-height: 1.04; margin: var(--space-3) 0 var(--space-4); }
+.project-copy > p:not(.eyebrow), .project-note p { color: var(--on-navy); margin-bottom: var(--space-3); font-size: var(--text-body); }
+.project-links a:first-child { text-decoration: underline; }
+.source-link { color: var(--on-navy); }
+.project-note { grid-area: note; border-top: 1px solid var(--line-dark); }
+.project-note summary { color: var(--on-navy); }
+.project-note p { margin-top: var(--space-2); }
+.project-note .project-stack, .project-preview figcaption { color: var(--accent); font-size: .875rem; }
+.project-preview { grid-area: preview; margin: 0; }
+.project-preview img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.project-preview figcaption { margin-top: var(--space-3); }
 .capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
-.capability { text-align: center; }
-.capability > .icon { width: 52px; height: 52px; stroke-width: 1.25; color: var(--navy); margin-bottom: var(--space-6); }
+.capability { border-top: 1px solid var(--line); padding-top: var(--space-6); }
+.capability > .icon { width: 36px; height: 36px; stroke-width: 1.4; color: var(--accent-ink); margin-bottom: var(--space-4); }
 .capability h3 { font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -.025em; margin-bottom: var(--space-3); }
 .capability p { color: var(--muted); font-size: var(--text-body); margin-bottom: var(--space-4); }
 .capability .stack { font-size: var(--text-body); color: var(--accent-ink); margin: 0; }
@@ -110,10 +130,12 @@ h2 span { color: var(--accent-ink); }
 .degrees strong { display: block; font-size: var(--text-role); font-weight: 600; }
 .degrees span { font-size: var(--text-body); color: var(--muted); }
 .education > img { display: block; width: 150px; max-width: 100%; height: auto; flex-shrink: 0; }
-.certifications summary { display: flex; align-items: center; justify-content: space-between; width: fit-content; gap: var(--space-6); min-height: 44px; cursor: pointer; color: var(--accent-ink); font-size: var(--text-body); list-style: none; }
-.certifications summary::-webkit-details-marker { display: none; }
-.certifications summary .icon { width: 16px; height: 16px; transition: transform var(--transition); }
-.certifications[open] summary .icon { transform: rotate(45deg); }
+summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 44px; cursor: pointer; list-style: none; }
+summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+summary::-webkit-details-marker { display: none; }
+summary .icon { width: 16px; height: 16px; transition: transform var(--transition); }
+details[open] > summary .icon { transform: rotate(45deg); }
+.certifications summary { width: fit-content; color: var(--accent-ink); font-size: var(--text-body); }
 .certifications ul { list-style: none; padding: var(--space-3) 0 0; margin: 0; font-size: var(--text-body); color: var(--muted); }
 .certifications li { padding-block: var(--space-2); }
 .publication { display: flex; gap: var(--space-8); align-items: center; padding-block: var(--space-8); }
@@ -123,7 +145,8 @@ h2 span { color: var(--accent-ink); }
 .publication-title small { display: block; color: #c3cbd5; font-size: 14px; margin-top: var(--space-1); }
 .read-link { display: flex; align-items: center; gap: var(--space-3); font-size: 14px; }
 .contact { padding-block: var(--space-20) var(--space-16); }
-.contact h2 { margin-bottom: var(--space-8); }
+.contact h2 { margin-bottom: var(--space-4); }
+.contact-email { font-size: clamp(1.125rem, .875rem + 1vw, 1.625rem); font-weight: 500; overflow-wrap: anywhere; }
 .contact-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
 .social { display: flex; gap: var(--space-8); flex-wrap: wrap; }
 .social a { display: inline-flex; align-items: center; gap: var(--space-3); font-size: 14px; min-height: 44px; }
@@ -135,83 +158,81 @@ footer .icon { width: 16px; height: 16px; }
 .skip:focus { top: var(--space-3); }
 main:focus { outline: none; }
 ::selection { background: var(--accent); color: var(--navy); }
-@media (max-width: 1100px) {
-  .hero { grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-8); }
-  h1 { font-size: clamp(44px, 5.5vw, 64px); }
-  .role-line { max-width: 440px; font-size: 17px; }
-  .portrait { --portrait-size: 186px; }
+@media (max-width: 64rem) {
   .career { grid-template-columns: 150px minmax(0, 1fr); gap: var(--space-2) var(--space-8); }
   .company-logo { grid-row: span 2; }
   .career-date { grid-column: 2; text-align: left; }
   .about { gap: var(--space-12); }
   .education { align-items: flex-start; flex-direction: column; gap: var(--space-4); }
 }
-@media (max-width: 760px) {
-  :root { --header-height: 7rem; }
+
+@media (max-width: 48rem) {
   .wrap { width: calc(100% - 48px); }
-  .header { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--space-2); padding-block: var(--space-4); }
-  .brand { font-size: 22px; }
-  .header nav { flex-wrap: wrap; gap: 0 clamp(8px, 3vw, 24px); }
-  .project { grid-template-columns: 1fr; gap: var(--space-4); }
-  .project-type { margin-bottom: 0; }
-  .hero { grid-template-columns: 1fr; gap: var(--space-12); padding-block: var(--space-8) var(--space-16); }
-  h1 { font-size: clamp(36px, 8.5vw, 56px); margin-bottom: var(--space-6); }
-  .role-line { font-size: 17px; max-width: 400px; }
-  .hero-description { font-size: 16px; max-width: 400px; }
-  .actions { gap: var(--space-3); }
-  .button { padding-inline: var(--space-4); gap: var(--space-3); font-size: 14px; min-height: 48px; }
-  .portrait-wrap { justify-self: start; }
-  .portrait { --portrait-size: 150px; }
+  .hero { column-gap: var(--space-6); }
+  .project { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  .project-preview { align-self: center; }
   .section { padding-block: var(--space-16); }
-  h2 { font-size: 34px; margin-bottom: var(--space-8); }
-  .career { grid-template-columns: 1fr; gap: var(--space-3); }
-  .company-logo { grid-row: auto; height: 56px; }
-  .company-logo img { width: 128px; height: 56px; }
-  .career-date { grid-column: 1; }
-  .expertise h2 { text-align: left; }
-  .capabilities { grid-template-columns: 1fr; gap: var(--space-8); }
-  .capability { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 var(--space-6); text-align: left; padding-bottom: var(--space-8); border-bottom: 1px solid var(--line); }
-  .capability:last-child { border: 0; padding-bottom: 0; }
-  .capability > .icon { grid-row: span 3; width: 44px; height: 44px; margin-top: var(--space-1); }
-  .capability h3 { font-size: 22px; }
-  .about { grid-template-columns: 1fr; gap: var(--space-8); }
-  .about-art { max-width: 260px; width: 100%; margin-inline: auto; }
-  .about h2 { font-size: 34px; }
-  .education { flex-direction: column; align-items: flex-start; }
-  .publication { flex-wrap: wrap; gap: var(--space-4); }
-  .publication-title { min-width: 200px; }
-  .publication-title strong { font-size: 17px; }
-  .read-link { margin-left: 52px; min-height: 44px; }
-  .contact-row { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
-  .social { gap: var(--space-6); }
-  footer { font-size: 12px; }
+  h2 { margin-bottom: var(--space-8); }
+  .capabilities { grid-template-columns: 1fr; gap: var(--space-6); }
+  .capability { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 var(--space-6); }
+  .capability > .icon { grid-row: span 3; }
+  .about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-6); }
+  .contact-row { align-items: flex-start; flex-direction: column; gap: var(--space-4); }
 }
-@media (max-width: 374px) {
+
+@media (max-width: 40rem) {
+  :root { --header-height: 3.75rem; }
   .wrap { width: calc(100% - 40px); }
-  .header nav { width: 100%; justify-content: space-between; gap: var(--space-2); }
-  .header nav a { font-size: 13px; }
-  .actions { gap: var(--space-3); }
-  .button { padding-inline: var(--space-4); font-size: 14px; gap: var(--space-3); }
-  .actions .button { flex: 1 1 100%; justify-content: space-between; }
+  .header { gap: var(--space-3); flex-wrap: wrap; }
+  .brand span { display: none; }
+  .header nav { flex-wrap: wrap; gap: 0 var(--space-4); }
+  .hero {
+    grid-template-areas: "identity portrait" "copy copy";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-6) var(--space-3);
+    padding-block: var(--space-8);
+  }
+  .identity { align-self: center; }
+  .identity .eyebrow { font-size: .75rem; letter-spacing: .045em; }
+  h1 { font-size: clamp(2.375rem, 1.625rem + 4vw, 3.25rem); margin-bottom: 0; line-height: 1.08; }
+  .portrait { --portrait-size: clamp(5.5rem, 28vw, 8rem); }
+  .hero-description { margin-bottom: var(--space-4); }
+  .actions { column-gap: var(--space-4); }
+  .button { padding-inline: var(--space-4); }
+  .project { grid-template-columns: 1fr; grid-template-areas: "brief" "preview" "note"; grid-template-rows: auto; }
+  .project h2 { max-width: none; }
+  .project-preview { width: 100%; }
+  .career { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .company-logo { grid-row: auto; height: 48px; margin-bottom: var(--space-2); }
+  .company-logo img { width: 120px; height: 48px; }
+  .career-date { grid-column: 1; }
+  .about { grid-template-columns: 1fr; }
+  .about-art { max-width: 220px; width: 100%; margin-inline: auto; }
+  .publication { flex-wrap: wrap; gap: var(--space-4); }
+  .publication-title { min-width: min(180px, 100%); }
+  .read-link { margin-left: 52px; min-height: 44px; }
   .social { gap: var(--space-4); }
-  .social a { font-size: 13px; gap: var(--space-2); }
 }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
 @media print {
   body { font-size: 10pt; }
   .navy, .soft, .graphite { background: white; color: black; }
   .wrap { width: 100%; }
-  .site-header, .portrait-wrap, .actions, .about-art, .publication, .contact, footer, .skip { display: none; }
-  .hero, .section { display: block; padding-block: 16px; }
+  .site-header, .portrait-wrap, .actions, .project-preview, .about-art, .publication,
+  .social, footer, .skip { display: none; }
+  .hero, .section, .project, .contact { display: block; padding-block: 12pt; }
   h1 { font-size: 28pt; }
-  h1 span, h2 span, .hero-description { color: black; }
-  h2 { font-size: 20pt; margin-bottom: 16px; }
-  .career { break-inside: avoid; }
-  .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); }
+  h2, .project h2 { font-size: 20pt; margin-bottom: 8pt; max-width: none; }
+  .navy .eyebrow, .project-copy > p, .project-note summary, .project-note p,
+  .hero-description, h2 span { color: black; }
+  .career, .education { break-inside: avoid; }
+  .capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .capability p { font-size: 10pt; }
   .about .education { max-width: 550px; }
 }
-</style></head><body><link rel="preload" as="image" href="/john-wilson.jpg" fetchPriority="high"/><a class="skip" href="#main">Skip to content</a><div class="navy site-header"><header class="wrap header"><a class="brand" href="#main">John Wilson</a><nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header></div><main id="main" tabindex="-1"><div class="navy"><section class="hero wrap" aria-labelledby="intro"><div class="hero-copy"><h1 id="intro">Business <span>clarity.</span><br/><span>Technical</span> depth.</h1><p class="role-line">CTO � Solution Architect � Software Developer</p><p class="hero-description">Connecting business strategy, AI and engineering.</p><div class="actions"><a class="button primary" href="mailto:jmw.wilson@icloud.com">Get in touch <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a class="button secondary" href="/John_Wilson_CV.pdf?v=20261022" download="John_Wilson_CV.pdf"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg>Download CV</a></div></div><div class="portrait-wrap"><div class="portrait" role="img" aria-label="John Wilson - open to work"><img class="portrait-photo" src="/john-wilson.jpg" alt="" width="294" height="336" fetchPriority="high" decoding="async"/><svg class="portrait-frame" viewBox="0 0 210 210" width="210" height="210" aria-hidden="true" focusable="false"><defs><linearGradient id="availability-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="58%" stop-color="var(--available)"></stop><stop offset="74%" stop-color="var(--frame-neutral)"></stop></linearGradient><path id="availability-label" d="M11 105a94 94 0 0 0 188 0"></path></defs><circle cx="105" cy="105" r="103.5" fill="none" stroke="var(--white)" stroke-width="3"></circle><circle cx="105" cy="105" r="89" fill="none" stroke="url(#availability-ring)" stroke-width="28"></circle><text class="portrait-label" fill="var(--white)"><textPath href="#availability-label" startOffset="50%" text-anchor="middle">#OPENTOWORK</textPath></text></svg></div></div></section></div><section id="experience" class="section wrap" aria-labelledby="experience-title"><h2 id="experience-title">Career Experience</h2><div class="careers"><article class="career"><div class="company-logo"><img src="/imbalance.png" alt="ImBalance ApS" width="150" height="72" loading="lazy" decoding="async"/></div><div class="career-copy"><h3>Chief Technology Officer</h3><p>AI wellbeing platforms. Architecture, strategy and delivery.</p></div><p class="career-date">Aug 2023 - Present</p></article><article class="career"><div class="company-logo"><img src="/seb.jpg" alt="SEB" width="150" height="72" loading="lazy" decoding="async"/></div><div class="career-copy"><h3>Technical Lead &amp; Senior Software Developer</h3><p>Enterprise banking portals and cloud modernisation.</p></div><p class="career-date">May 2017 - Jun 2023</p></article><article class="career"><div class="company-logo"><img src="/iris.jpg" alt="IRIS Corporation" width="150" height="72" loading="lazy" decoding="async"/></div><div class="career-copy"><h3>Software Developer</h3><p>National identity, e-passport and smart-card systems.</p></div><p class="career-date">Aug 2013 - Apr 2017</p></article></div></section><div class="soft"><section id="expertise" class="section wrap expertise" aria-labelledby="expertise-title"><h2 id="expertise-title">Strategy. <span>Systems.</span> Software.</h2><div class="capabilities"><article class="capability"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="3"></circle><circle cx="4" cy="18" r="3"></circle><circle cx="20" cy="18" r="3"></circle><path d="m10.5 6.5-5 9m8-9 5 9M7 18h10"></path></svg><h3>AI Platforms</h3><p>Intelligent workflows. Practical outcomes.</p><p class="stack">Agentic AI � RAG � MCP</p></article><article class="capability"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg><h3>Cloud Architecture</h3><p>Secure, resilient systems built to scale.</p><p class="stack">Azure � GCP � Kubernetes</p></article><article class="capability"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 5-6 7 6 7m10-14 6 7-6 7m-3-17-4 20"></path></svg><h3>Engineering Leadership</h3><p>Hands-on engineering. Disciplined delivery.</p><p class="stack">React � TypeScript � DevSecOps</p></article></div></section></div><section id="portfolio" class="section wrap portfolio" aria-labelledby="portfolio-title"><h2 id="portfolio-title">Portfolio</h2><article class="project" aria-labelledby="compass-title"><div><h3 id="compass-title">Silverspark Compass</h3><p class="project-type">AI readiness assessment</p></div><div class="project-copy"><p>I built Compass for Silverspark Consulting to help business owners decide where to start with AI. It turns 14 self-reported readiness answers and a short set of safety questions into a PDF with three priority actions.</p><p>I designed the assessment to score the organisation and assess the proposed use separately. A business can have strong systems and still need specialist review before using AI to rank job applicants.</p><p class="project-stack">React � TypeScript � Browser-local scoring</p><div class="project-links"><a href="/compass-web/">Try Compass <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="https://github.com/jmw-117/compass-web">View source</a></div></div></article></section><section id="about" class="section wrap about" aria-labelledby="about-title"><div class="about-art"><img src="/architecture.webp" width="960" height="640" alt="" loading="lazy" decoding="async"/></div><div class="about-copy"><h2 id="about-title">Technical depth.<br/><span>Business perspective.</span></h2><p>I connect executive strategy with hands-on engineering, building AI platforms, modernising enterprise systems and guiding teams from architecture to delivery.</p><div class="education"><div class="degrees"><p><strong>MBA</strong><span>Distinction � 2015-2017</span></p><p><strong>BSc Computer Science</strong><span>First Class Honours � 2010-2013</span></p></div><img src="/staffordshire-2.png" alt="University of Staffordshire" width="150" height="58" loading="lazy" decoding="async"/></div><details class="certifications"><summary>View certifications <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"></path></svg></summary><ul><li>Microsoft Azure Solutions Architect Expert</li><li>Google Cloud Platform (GCP) Certified</li><li>Databricks AI Agents Fundamentals</li><li>Certified SAFe 4 Scrum Master</li></ul></details></div></section><aside class="graphite" aria-label="Featured publication"><a class="publication wrap" href="https://businessnews.com.my/architecture-financial-trust-ai/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M8 12h8M8 16h8M8 19h5"></path></svg><span class="publication-title"><strong>The New Architecture of Financial Trust in the Age of AI</strong><small>Business News Malaysia</small></span><span class="read-link">Read article <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span></a></aside><div class="navy"><section id="contact" class="section wrap contact" aria-labelledby="contact-title"><h2 id="contact-title">Let's build what comes <span>next.</span></h2><div class="contact-row"><a class="button primary" href="mailto:jmw.wilson@icloud.com">Get in touch <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><div class="social"><a href="https://www.linkedin.com/in/johnwilsonm/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="https://github.com/jmw-117" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a class="" href="/John_Wilson_CV.pdf?v=20261022" download="John_Wilson_CV.pdf"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg>Download CV</a></div></div></section></div></main><div class="navy"><footer class="wrap"><span>c 2026 John Wilson</span><a href="#main">Back to top <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"></path></svg></a></footer></div></body></html>
+</style></head><body><link rel="preload" as="image" href="/john-wilson.jpg" fetchPriority="high"/><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header"><a class="brand" href="#main" aria-label="John Wilson, executive résumé"><strong>JW</strong><span>Executive résumé</span></a><nav aria-label="Main navigation"><a href="#portfolio">Portfolio</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header><main id="main" tabindex="-1"><section class="hero wrap" aria-labelledby="intro"><div class="identity"><p class="eyebrow">Chief Technology Officer · ImBalance</p><h1 id="intro">John Wilson</h1></div><div class="portrait-wrap"><div class="portrait" role="img" aria-label="John Wilson — open to work"><img class="portrait-photo" src="/john-wilson.jpg" alt="" width="294" height="336" fetchPriority="high" decoding="async"/><svg class="portrait-frame" viewBox="0 0 210 210" width="210" height="210" aria-hidden="true" focusable="false"><defs><linearGradient id="availability-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="58%" stop-color="var(--available)"></stop><stop offset="74%" stop-color="var(--frame-neutral)"></stop></linearGradient><path id="availability-label" d="M11 105a94 94 0 0 0 188 0"></path></defs><circle cx="105" cy="105" r="103.5" fill="none" stroke="var(--white)" stroke-width="3"></circle><circle cx="105" cy="105" r="89" fill="none" stroke="url(#availability-ring)" stroke-width="28"></circle><text class="portrait-label" fill="var(--white)"><textPath href="#availability-label" startOffset="50%" text-anchor="middle">#OPENTOWORK</textPath></text></svg></div></div><div class="hero-copy"><p class="hero-description">I lead engineering at ImBalance, building AI platforms for workplace wellbeing. My earlier work spans enterprise banking and national identity systems.</p><div class="actions"><a class="button" href="/John_Wilson_CV.pdf?v=20261022" download="John_Wilson_CV.pdf"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg>Download CV</a><a class="text-link" href="#portfolio">View my work <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a></div></div></section><section id="portfolio" class="navy" aria-labelledby="compass-title"><div class="project wrap"><div class="project-copy"><p class="eyebrow">Selected work</p><h2 id="compass-title">Silverspark Compass</h2><p>I built Compass for Silverspark Consulting to help business owners decide where to start with AI. Their answers become a PDF with three priority actions.</p><div class="project-links actions"><a class="text-link" href="https://jmw-117.github.io/compass-web/">Try Compass <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a class="text-link source-link" href="https://github.com/jmw-117/compass-web">View source</a></div></div><figure class="project-preview"><picture><source media="(max-width: 600px)" srcSet="/compass-profile-mobile.webp" width="812" height="606"/><img src="/compass-profile.webp" width="876" height="525" alt="The assessment begins by asking the business owner to describe their organisation." decoding="async"/></picture><figcaption>Compass assessment · Organisation profile</figcaption></figure><details class="project-note"><summary>How I designed the assessment <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"></path></svg></summary><p>Compass scores 14 readiness answers separately from questions about the proposed use. A business with strong systems may still need specialist review before using AI to rank job applicants.</p><p class="project-stack">React · TypeScript · In-browser scoring</p></details></div></section><section id="experience" class="section wrap" aria-labelledby="experience-title"><h2 id="experience-title">Career Experience</h2><div class="careers"><article class="career"><div class="company-logo"><img src="/imbalance.png" alt="ImBalance ApS" width="150" height="72" loading="lazy" decoding="async"/></div><div class="career-copy"><h3>Chief Technology Officer</h3><p>AI wellbeing platforms. Architecture, strategy and delivery.</p></div><p class="career-date">Aug 2023 – Present</p></article><article class="career"><div class="company-logo"><img src="/seb.jpg" alt="SEB" width="150" height="72" loading="lazy" decoding="async"/></div><div class="career-copy"><h3>Technical Lead &amp; Senior Software Developer</h3><p>Enterprise banking portals and cloud modernisation.</p></div><p class="career-date">May 2017 – Jun 2023</p></article><article class="career"><div class="company-logo"><img src="/iris.jpg" alt="IRIS Corporation" width="150" height="72" loading="lazy" decoding="async"/></div><div class="career-copy"><h3>Software Developer</h3><p>National identity, e-passport and smart-card systems.</p></div><p class="career-date">Aug 2013 – Apr 2017</p></article></div></section><div class="soft"><section id="expertise" class="section wrap expertise" aria-labelledby="expertise-title"><h2 id="expertise-title">Strategy. <span>Systems.</span> Software.</h2><div class="capabilities"><article class="capability"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="3"></circle><circle cx="4" cy="18" r="3"></circle><circle cx="20" cy="18" r="3"></circle><path d="m10.5 6.5-5 9m8-9 5 9M7 18h10"></path></svg><h3>AI Platforms</h3><p>Intelligent workflows. Practical outcomes.</p><p class="stack">Agentic AI · RAG · MCP</p></article><article class="capability"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg><h3>Cloud Architecture</h3><p>Secure, resilient systems built to scale.</p><p class="stack">Azure · GCP · Kubernetes</p></article><article class="capability"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 5-6 7 6 7m10-14 6 7-6 7m-3-17-4 20"></path></svg><h3>Engineering Leadership</h3><p>Hands-on engineering. Disciplined delivery.</p><p class="stack">React · TypeScript · DevSecOps</p></article></div></section></div><section id="about" class="section wrap about" aria-labelledby="about-title"><div class="about-art"><img src="/architecture.webp" width="960" height="640" alt="" loading="lazy" decoding="async"/></div><div class="about-copy"><h2 id="about-title">Technical depth.<br/><span>Business perspective.</span></h2><p>My work as a solution architect and software developer informs the decisions I make as a CTO. I guide engineering teams from architecture through delivery.</p><div class="education"><div class="degrees"><p><strong>MBA</strong><span>Distinction · 2015–2017</span></p><p><strong>BSc Computer Science</strong><span>First Class Honours · 2010–2013</span></p></div><img src="/staffordshire-2.png" alt="University of Staffordshire" width="150" height="58" loading="lazy" decoding="async"/></div><details class="certifications"><summary>View certifications <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M12 4v16"></path></svg></summary><ul><li>Microsoft Azure Solutions Architect Expert</li><li>Google Cloud Platform (GCP) Certified</li><li>Databricks AI Agents Fundamentals</li><li>Certified SAFe 4 Scrum Master</li></ul></details></div></section><aside class="graphite" aria-label="Featured publication"><a class="publication wrap" href="https://businessnews.com.my/architecture-financial-trust-ai/" target="_blank" rel="noopener noreferrer"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M8 12h8M8 16h8M8 19h5"></path></svg><span class="publication-title"><strong>The New Architecture of Financial Trust in the Age of AI</strong><small>Business News Malaysia</small></span><span class="read-link">Read article <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></span></a></aside><section id="contact" class="navy" aria-labelledby="contact-title"><div class="wrap contact"><h2 id="contact-title">Get in touch</h2><div class="contact-row"><a class="contact-email text-link" href="mailto:jmw.wilson@icloud.com">jmw.wilson@icloud.com <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><div class="social"><a href="https://www.linkedin.com/in/johnwilsonm/" rel="me">LinkedIn <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a href="https://github.com/jmw-117" rel="me">GitHub <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg></a><a class="" href="/John_Wilson_CV.pdf?v=20261022" download="John_Wilson_CV.pdf"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg>Download CV</a></div></div></div></section></main><div class="navy"><footer class="wrap"><span>© 2026 John Wilson</span><a href="#main">Back to top <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20V4m-6 6 6-6 6 6"></path></svg></a></footer></div></body></html>

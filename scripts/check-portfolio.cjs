@@ -39,7 +39,7 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   let found=false;
   for(let i=0;i<30;i++){
    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',windowsVirtualKeyCode:9});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',windowsVirtualKeyCode:9});
-   if(await js('document.activeElement?.getAttribute("href")==="/compass-web/"')){found=true;break;}
+   if(await js('document.activeElement?.href==="https://jmw-117.github.io/compass-web/"')){found=true;break;}
   }
   assert.ok(found,'Compass link is unreachable by keyboard');
   assert.equal(await js('document.activeElement.matches(":focus-visible")'),true);
@@ -48,4 +48,3 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   console.log('Portfolio passed at 320, 375, 768 and 1280px. Keyboard, reduced motion, project links and CV download passed.');
  }finally{ws?.close();browser.kill();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
-
