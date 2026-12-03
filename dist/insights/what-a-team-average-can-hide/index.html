@@ -118,9 +118,6 @@ summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 summary::-webkit-details-marker { display: none; }
 summary .icon { width: 16px; height: 16px; transition: transform var(--transition); }
 details[open] > summary .icon { transform: rotate(45deg); }
-.certifications summary { width: fit-content; color: var(--accent-ink); font-size: var(--text-body); }
-.certifications ul { list-style: none; padding: var(--space-3) 0 0; margin: 0; font-size: var(--text-body); color: var(--muted); }
-.certifications li { padding-block: var(--space-2); }
 .contact { padding-block: var(--space-20) var(--space-16); }
 .contact h2 { margin-bottom: var(--space-4); }
 .contact-email { font-size: clamp(1.125rem, .875rem + 1vw, 1.625rem); font-weight: 500; overflow-wrap: anywhere; }
@@ -201,10 +198,7 @@ main:focus { outline: none; }
 
 .sr-only, .topic-filter input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .identity h1 { margin-top: .12em; font-size: clamp(3rem, 1.6rem + 5.4vw, 6.15rem); }
-.identity h1 span { font-weight: 450; }
-.hero-roles { margin: 0; color: var(--accent-ink); font-size: clamp(1.125rem, .92rem + .65vw, 1.5rem); font-weight: 550; line-height: 1.32; letter-spacing: -.02em; }
-.hero-roles { --role-hold: 4.2s; }
-.hero-roles summary { width: fit-content; max-width: 100%; justify-content: flex-start; gap: .4em; }
+.hero-roles { --role-hold: 4.2s; margin: 0; color: var(--accent-ink); font-size: clamp(1.125rem, .92rem + .65vw, 1.5rem); font-weight: 550; line-height: 1.32; letter-spacing: -.02em; }
 .role-cycle { display: grid; min-width: 0; }
 .role-cycle > span { grid-area: 1 / 1; align-self: center; opacity: 0; animation: role-turn calc(3 * var(--role-hold)) ease-in-out infinite; }
 .role-cycle > span:first-child { opacity: 1; }
@@ -215,11 +209,6 @@ main:focus { outline: none; }
   33% { opacity: 0; transform: translateY(-.14em); }
   34%, 96% { opacity: 0; transform: translateY(.14em); }
 }
-.role-cycle > span::after, .role-list-label::after { content: ''; display: inline-block; width: .32em; height: .32em; margin: 0 .16em .18em .5em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-.role-list-label, .hero-roles[open] .role-cycle { display: none; }
-.hero-roles[open] .role-list-label { display: inline; }
-.role-list-label::after { transform: rotate(225deg); margin-bottom: 0; }
-.hero-roles ul { list-style: none; padding: 0; margin: 0 0 var(--space-2); line-height: 1.5; }
 
 .education { display: grid; grid-template-columns: minmax(12rem, .8fr) minmax(0, 1.8fr); gap: var(--space-12); border-top: 1px solid var(--line); padding-block: var(--space-12) var(--space-20); }
 .education h2 { margin-bottom: var(--space-6); }
@@ -229,6 +218,9 @@ main:focus { outline: none; }
 .degrees strong, .degrees span { display: block; }
 .degrees strong { font-size: var(--text-role); font-weight: 600; }
 .degrees span { color: var(--muted); font-size: var(--text-body); }
+.certifications-title { margin: var(--space-6) 0 var(--space-3); font-size: var(--text-body); font-weight: 600; }
+.certifications { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.certifications li { max-width: 100%; padding: .375em .875em; border: 1px solid var(--line); border-radius: 1.25em; background: var(--paper); color: var(--navy); font-size: 1rem; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
 
 .expertise h2 span { font-weight: 450; }
 .disciplines { border-bottom: 1px solid var(--line-dark); }
@@ -313,10 +305,11 @@ main:focus { outline: none; }
   .header.wrap { width: calc(100% - 24px); }
   .header nav a { font-size: .8125rem; }
 }
-@media print {
-  .hero-roles:not([open]) .role-cycle { display: block; }
+@media (prefers-reduced-motion: reduce), print {
+  .role-cycle { display: block; }
   .role-cycle > span { display: block; opacity: 1; animation: none; }
-  .role-cycle > span::after, .role-list-label::after { display: none; }
+}
+@media print {
   .reader > article > img, .topic-filter, .read-next, .back-link, .discipline-icon, .disclosure-sign { display: none; }
   .education, .lead-story { break-inside: avoid; }
   .expertise .discipline-short, .expertise .tools-line { color: black; }
