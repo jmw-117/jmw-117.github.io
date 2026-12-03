@@ -1,16 +1,15 @@
 import type { ReactNode } from 'react';
 import content from '../lib/site-content.json';
+import { SiteHeader } from '../components/resume/header';
+import { Insights } from '../components/resume/insights';
+import { Expertise } from '../components/resume/expertise';
 
-type IconName = 'arrow' | 'download' | 'nodes' | 'layers' | 'code' | 'document' | 'plus' | 'up';
+type IconName = 'arrow' | 'download' | 'plus' | 'up';
 
 function Icon({ name }: { name: IconName }) {
   const shapes: Record<IconName, ReactNode> = {
     arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
     download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />,
-    nodes: <><circle cx="12" cy="4" r="3" /><circle cx="4" cy="18" r="3" /><circle cx="20" cy="18" r="3" /><path d="m10.5 6.5-5 9m8-9 5 9M7 18h10" /></>,
-    layers: <path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" />,
-    code: <path d="m7 5-6 7 6 7m10-14 6 7-6 7m-3-17-4 20" />,
-    document: <path d="M5 2h9l5 5v15H5V2Zm9 0v6h5M8 12h8M8 16h8M8 19h5" />,
     plus: <path d="M4 12h16M12 4v16" />,
     up: <path d="M12 20V4m-6 6 6-6 6 6" />,
   };
@@ -56,8 +55,13 @@ function Introduction() {
   return (
     <section className="hero wrap" aria-labelledby="intro">
       <div className="identity">
-        <p className="eyebrow">Chief Technology Officer · ImBalance</p>
-        <h1 id="intro">{content.name}</h1>
+        <p className="hero-roles">
+          <span className="sr-only">Chief Technology Officer, Solution Architect and Software Developer</span>
+          <span className="role-cycle" aria-hidden="true">
+            <span>Chief Technology Officer</span><span>Solution Architect</span><span>Software Developer</span>
+          </span>
+        </p>
+        <h1 id="intro">John <em>Wilson</em></h1>
       </div>
       <Portrait />
       <div className="hero-copy">
@@ -69,21 +73,6 @@ function Introduction() {
       </div>
     </section>
   );
-}
-
-const capabilities: { icon: IconName; title: string; description: string; technologies: string }[] = [
-  { icon: 'nodes', title: 'AI Platforms', description: 'Intelligent workflows. Practical outcomes.', technologies: 'Agentic AI · RAG · MCP' },
-  { icon: 'layers', title: 'Cloud Architecture', description: 'Secure, resilient systems built to scale.', technologies: 'Azure · GCP · Kubernetes' },
-  { icon: 'code', title: 'Engineering Leadership', description: 'Hands-on engineering. Disciplined delivery.', technologies: 'React · TypeScript · DevSecOps' },
-];
-
-function Expertise() {
-  return <div className="soft"><section id="expertise" className="section wrap expertise" aria-labelledby="expertise-title">
-    <h2 id="expertise-title">Strategy. <span>Systems.</span> Software.</h2>
-    <div className="capabilities">{capabilities.map(item => <article className="capability" key={item.title}>
-      <Icon name={item.icon} /><h3>{item.title}</h3><p>{item.description}</p><p className="stack">{item.technologies}</p>
-    </article>)}</div>
-  </section></div>;
 }
 
 function Portfolio() {
@@ -116,47 +105,27 @@ function Portfolio() {
   );
 }
 
-function About() {
-  return <section id="about" className="section wrap about" aria-labelledby="about-title">
-    <div className="about-art"><img src="/architecture.webp" width="960" height="640" alt="" loading="lazy" decoding="async" /></div>
-    <div className="about-copy">
-      <h2 id="about-title">Technical depth.<br /><span>Business perspective.</span></h2>
-      <p>My work as a solution architect and software developer informs the decisions I make as a CTO. I guide engineering teams from architecture through delivery.</p>
-      <div className="education">
-        <div className="degrees"><p><strong>MBA</strong><span>Distinction · 2015–2017</span></p><p><strong>BSc Computer Science</strong><span>First Class Honours · 2010–2013</span></p></div>
-        <img src="/staffordshire-2.png" alt="University of Staffordshire" width="150" height="58" loading="lazy" decoding="async" />
-      </div>
+function Education() {
+  return <section id="education" className="wrap education" aria-labelledby="education-title">
+    <div className="education-identity" id="about"><h2 id="education-title">Education</h2>
+      <img src="/staffordshire-2.png" alt="University of Staffordshire" width="150" height="58" loading="lazy" decoding="async" />
+    </div>
+    <div><div className="degrees"><p><strong>MBA</strong><span>Distinction · 2015–2017</span></p><p><strong>BSc Computer Science</strong><span>First Class Honours · 2010–2013</span></p></div>
       <details className="certifications"><summary>View certifications <Icon name="plus" /></summary><ul>{content.certifications.map(item => <li key={item}>{item}</li>)}</ul></details>
     </div>
   </section>;
 }
 
-function Writing() {
-  return <aside className="graphite" aria-label="Featured publication"><a className="publication wrap" href={content.article} target="_blank" rel="noopener noreferrer">
-    <Icon name="document" /><span className="publication-title"><strong>The New Architecture of Financial Trust in the Age of AI</strong><small>Business News Malaysia</small></span><span className="read-link">Read article <Icon name="arrow" /></span>
-  </a></aside>;
-}
-
 export default function Home() {
   return <>
-    <a className="skip" href="#main">Skip to content</a>
-    <header className="site-header">
-      <div className="wrap header">
-        <a className="brand" href="#main" aria-label="John Wilson, executive résumé">
-          <strong>JW</strong><span>Executive résumé</span>
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#portfolio">Portfolio</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
+    <SiteHeader home />
     <main id="main" tabIndex={-1}>
       <Introduction />
       <Portfolio />
       <Experience />
+      <Education />
       <Expertise />
-      <About />
-      <Writing />
+      <Insights />
       <section id="contact" className="navy" aria-labelledby="contact-title">
         <div className="wrap contact">
           <h2 id="contact-title">Get in touch</h2>
