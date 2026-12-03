@@ -14,7 +14,6 @@
   --available: #2f7118; --frame-neutral: #e6e3dc;
   --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --font-editorial: Georgia, 'Times New Roman', serif;
   --content: 67.5rem;
   --text-body: 1.125rem; --text-role: 1.25rem;
   --header-height: 4.125rem; --z-header: 20; --z-skip: 30;
@@ -38,11 +37,11 @@ a:hover { text-decoration: underline; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 5px; border-radius: 2px; }
 .navy :is(a, summary):focus-visible, .graphite a:focus-visible { outline-color: var(--accent); }
 .icon { width: 20px; height: 20px; flex-shrink: 0; vertical-align: middle; }
-.site-header { position: sticky; top: 0; z-index: var(--z-header); background: var(--white); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: var(--z-header); border-bottom: 1px solid var(--line-dark); }
 .header { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.brand { display: inline-flex; gap: var(--space-4); align-items: center; min-height: 44px; color: var(--navy); }
+.brand { display: inline-flex; gap: var(--space-4); align-items: center; min-height: 44px; }
 .brand strong { font-size: 1.75rem; line-height: 1; letter-spacing: -.085em; }
-.brand span { padding-left: var(--space-4); border-left: 1px solid var(--line); font-size: .9375rem; }
+.brand span { padding-left: var(--space-4); border-left: 1px solid var(--line-dark); font-size: .9375rem; }
 .header nav { display: flex; gap: var(--space-8); }
 .header nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; }
 .hero {
@@ -84,7 +83,6 @@ h1 { color: var(--navy); font-size: clamp(2.75rem, 1.5rem + 5.5vw, 5.75rem); fon
 .actions .icon { width: 18px; height: 18px; }
 .section { padding-block: var(--space-24); }
 h2 { font-size: clamp(34px, 3.4vw, 46px); font-weight: 600; line-height: 1.16; letter-spacing: -.045em; margin-bottom: var(--space-12); }
-h2 span { color: var(--accent-ink); }
 .career { display: grid; grid-template-columns: 180px minmax(0, 1fr) 192px; gap: var(--space-8); align-items: center; padding-block: var(--space-8); border-bottom: 1px solid var(--line); }
 .career:first-child { padding-top: 0; }
 .career:last-child { padding-bottom: 0; border: 0; }
@@ -196,14 +194,13 @@ main:focus { outline: none; }
   h1 { font-size: 28pt; }
   h2, .project h2 { font-size: 20pt; margin-bottom: 8pt; max-width: none; }
   .navy .eyebrow, .project-copy > p, .project-note summary, .project-note p,
-  .hero-description, h2 span { color: black; }
+  .hero-description { color: black; }
   .career, .education { break-inside: avoid; }
 }
 
 .sr-only, .topic-filter input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.brand strong { font-family: var(--font-editorial); font-weight: normal; letter-spacing: -.13em; }
 .identity h1 { margin-top: .12em; font-size: clamp(3rem, 1.6rem + 5.4vw, 6.15rem); }
-.identity h1 em { font-family: var(--font-editorial); font-weight: 400; letter-spacing: -.075em; }
+.identity h1 span { font-weight: 450; }
 .hero-roles { margin: 0; color: var(--accent-ink); font-size: clamp(1.125rem, .92rem + .65vw, 1.5rem); font-weight: 550; line-height: 1.32; letter-spacing: -.02em; }
 .role-cycle { display: inline-grid; vertical-align: top; }
 .role-cycle > span { grid-area: 1 / 1; opacity: 0; }
@@ -223,7 +220,7 @@ main:focus { outline: none; }
 .degrees strong { font-size: var(--text-role); font-weight: 600; }
 .degrees span { color: var(--muted); font-size: var(--text-body); }
 
-.expertise h2 span { color: var(--accent); font-family: var(--font-editorial); font-weight: normal; font-style: italic; }
+.expertise h2 span { font-weight: 450; }
 .disciplines { border-bottom: 1px solid var(--line-dark); }
 .discipline { border-top: 1px solid var(--line-dark); }
 .discipline summary { display: grid; grid-template-columns: 30px minmax(12rem,1fr) minmax(0,1fr) 20px; gap: var(--space-6); min-height: 5rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 550; letter-spacing: -.03em; }
@@ -245,11 +242,10 @@ main:focus { outline: none; }
 .diagram-dashed { stroke: #a3b8cd; stroke-dasharray: 4 6; }
 .system-figure figcaption { display: grid; grid-template-columns: repeat(3,1fr); text-align: center; font: .8125rem/1.5 var(--font-mono); color: var(--on-navy); }
 .editorial-link, .back-link { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .95rem; font-weight: 600; }
-.editorial-link > span { font-family: Arial, sans-serif; }
 .insights > h2 { margin-bottom: var(--space-6); }
 .lead-story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 4vw, 4rem); padding-block: var(--space-6) var(--space-12); border-top: 1px solid var(--line); }
 .editorial-cover { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); }
-.lead-copy h3, .story h3, .reader h1, .reader-body h2 { font-family: var(--font-editorial); font-weight: 400; text-wrap: pretty; }
+.lead-copy h3, .story h3, .reader h1, .reader-body h2 { font-weight: 600; text-wrap: pretty; }
 .lead-copy h3 { font-size: clamp(2rem, 1.5rem + 1.7vw, 3.25rem); letter-spacing: -.045em; line-height: 1.07; margin: var(--space-3) 0; }
 .lead-copy > p:not(.eyebrow), .story-summary { color: var(--muted); margin: 0; }
 .lead-copy > p:not(.eyebrow) { font-size: var(--text-body); }
@@ -318,4 +314,4 @@ main:focus { outline: none; }
   .story-grid { grid-template-columns: repeat(2,1fr); }
   .story { break-inside: avoid; }
 }
-</style></head><body><link rel="preload" as="image" imageSrcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" imageSizes="(max-width: 960px) 100vw, 960px"/><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="wrap header"><a class="brand" href="/#main" aria-label="John Wilson, executive résumé"><strong>JW</strong><span>Executive résumé</span></a><nav aria-label="Main navigation"><a href="/#portfolio">Portfolio</a><a href="/#experience">Experience</a><a href="/#insights">Insights</a><a href="/#contact">Contact</a></nav></div></header><main id="main" tabindex="-1" class="reader wrap"><article><header class="reader-head"><a class="back-link" href="/#insights">← All insights</a><p class="eyebrow">Architecture</p><h1>What can a customer still do during an outage?</h1><p class="reader-deck">A delayed settlement feed is a useful way to test which parts of a service can keep their promises.</p><p class="byline">John Wilson <span aria-hidden="true">·</span> <time dateTime="2026-12-03">3 December 2026</time></p></header><img class="editorial-cover" src="/editorial/resilience-512.webp" srcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" sizes="(max-width: 960px) 100vw, 960px" width="1024" height="576" alt="Two braided lines secured between metal cleats, one taut and one slack." loading="eager" decoding="async"/><div class="reader-body"><p class="reader-intro">Imagine a business portal on the morning a settlement feed stops updating. Customers can sign in. Statements are available. Yesterday’s balance is still in the database. A green status light on the web server tells the operations team remarkably little about what a customer can safely do.</p><section><h2>Start with the promise on the screen</h2><p>Downloading a statement for a closed month can still be useful. Displaying yesterday’s balance as money available to spend creates a different expectation. Submitting an instruction against that balance has a consequence that a stale chart does not.</p><p>Put those three actions on a page with the product owner. For each, write down the oldest acceptable data, what the customer should see when that threshold is crossed, and whether the action may continue. If the team cannot agree on a threshold, it has found a product decision disguised as an infrastructure setting.</p></section><section><h2>Make the limited service intelligible</h2><p>A timestamp belongs beside the amount it describes. A statement download can carry on with its normal label. An instruction that cannot be validated needs a clear status before the customer presses submit. If an instruction can be queued, explain whether that reserves funds and how the customer will recognise acceptance.</p><p>There is a cost to every fallback. Queuing a request may help a customer finish their morning’s work, but someone must reconcile the queue when the feed returns. A smaller service with a clear recovery path can be the better choice.</p></section><section><h2>Rehearse the return to normal</h2><p>In a test environment, pause the feed while someone plays the customer and someone else handles support. Let an instruction arrive just as updates resume. Can both people tell, from the same reference, whether it was received, accepted and completed? A dashboard coming back to green does not answer that question.</p><p>The most revealing output of this exercise is often one sentence of customer copy or one missing timestamp. Better architecture can begin with making an existing promise precise.</p></section></div></article><nav class="read-next" aria-label="More insights"><a class="back-link" href="/#insights">← All insights</a><a href="/insights/write-the-handover-before-release/"><small>Read next</small>Write the handover before the release <span aria-hidden="true">→</span></a></nav></main></body></html>
+</style></head><body><link rel="preload" as="image" imageSrcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" imageSizes="(max-width: 960px) 100vw, 960px"/><a class="skip" href="#main">Skip to content</a><header class="site-header navy"><div class="wrap header"><a class="brand" href="/#main" aria-label="John Wilson, executive résumé"><strong>JW</strong><span>Executive résumé</span></a><nav aria-label="Main navigation"><a href="/#portfolio">Portfolio</a><a href="/#experience">Experience</a><a href="/#insights">Insights</a><a href="/#contact">Contact</a></nav></div></header><main id="main" tabindex="-1" class="reader wrap"><article><header class="reader-head"><a class="back-link" href="/#insights">← All insights</a><p class="eyebrow">Architecture</p><h1>What can a customer still do during an outage?</h1><p class="reader-deck">A delayed settlement feed is a useful way to test which parts of a service can keep their promises.</p><p class="byline">John Wilson <span aria-hidden="true">·</span> <time dateTime="2026-12-03">3 December 2026</time></p></header><img class="editorial-cover" src="/editorial/resilience-512.webp" srcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" sizes="(max-width: 960px) 100vw, 960px" width="1024" height="576" alt="Two braided lines secured between metal cleats, one taut and one slack." loading="eager" decoding="async"/><div class="reader-body"><p class="reader-intro">Imagine a business portal on the morning a settlement feed stops updating. Customers can sign in. Statements are available. Yesterday’s balance is still in the database. A green status light on the web server tells the operations team remarkably little about what a customer can safely do.</p><section><h2>Start with the promise on the screen</h2><p>Downloading a statement for a closed month can still be useful. Displaying yesterday’s balance as money available to spend creates a different expectation. Submitting an instruction against that balance has a consequence that a stale chart does not.</p><p>Put those three actions on a page with the product owner. For each, write down the oldest acceptable data, what the customer should see when that threshold is crossed, and whether the action may continue. If the team cannot agree on a threshold, it has found a product decision disguised as an infrastructure setting.</p></section><section><h2>Make the limited service intelligible</h2><p>A timestamp belongs beside the amount it describes. A statement download can carry on with its normal label. An instruction that cannot be validated needs a clear status before the customer presses submit. If an instruction can be queued, explain whether that reserves funds and how the customer will recognise acceptance.</p><p>There is a cost to every fallback. Queuing a request may help a customer finish their morning’s work, but someone must reconcile the queue when the feed returns. A smaller service with a clear recovery path can be the better choice.</p></section><section><h2>Rehearse the return to normal</h2><p>In a test environment, pause the feed while someone plays the customer and someone else handles support. Let an instruction arrive just as updates resume. Can both people tell, from the same reference, whether it was received, accepted and completed? A dashboard coming back to green does not answer that question.</p><p>The most revealing output of this exercise is often one sentence of customer copy or one missing timestamp. Better architecture can begin with making an existing promise precise.</p></section></div></article><nav class="read-next" aria-label="More insights"><a class="back-link" href="/#insights">← All insights</a><a href="/insights/write-the-handover-before-release/"><small>Read next</small>Write the handover before the release <span aria-hidden="true">→</span></a></nav></main></body></html>

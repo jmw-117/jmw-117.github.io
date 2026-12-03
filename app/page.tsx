@@ -61,7 +61,7 @@ function Introduction() {
             <span>Chief Technology Officer</span><span>Solution Architect</span><span>Software Developer</span>
           </span>
         </p>
-        <h1 id="intro">John <em>Wilson</em></h1>
+        <h1 id="intro">John <span>Wilson</span></h1>
       </div>
       <Portrait />
       <div className="hero-copy">

@@ -3,7 +3,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
-      <header className="site-header"><div className="wrap header">
+      <header className="site-header navy"><div className="wrap header">
         <a className="brand" href={root + '#main'} aria-label="John Wilson, executive résumé">
           <strong>JW</strong><span>Executive résumé</span>
         </a>
