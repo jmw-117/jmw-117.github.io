@@ -57,17 +57,13 @@ function Introduction() {
   return (
     <section className="hero wrap" aria-labelledby="intro">
       <div className="identity">
-        <details className="hero-roles">
-          <summary>
-            <span className="sr-only">Career titles for John Wilson</span>
-            <span className="role-cycle" aria-hidden="true">
-              {careerTitles.map(title => <span key={title}>{title}</span>)}
-            </span>
-            <span className="role-list-label" aria-hidden="true">Career titles</span>
-          </summary>
-          <ul>{careerTitles.map(title => <li key={title}>{title}</li>)}</ul>
-        </details>
-        <h1 id="intro">John <span>Wilson</span></h1>
+        <p className="hero-roles">
+          <span className="sr-only">{careerTitles.join(', ')}</span>
+          <span className="role-cycle" aria-hidden="true">
+            {careerTitles.map(title => <span key={title}>{title}</span>)}
+          </span>
+        </p>
+        <h1 id="intro">{content.name}</h1>
       </div>
       <Portrait />
       <div className="hero-copy">
@@ -117,7 +113,10 @@ function Education() {
       <img src="/staffordshire-2.png" alt="University of Staffordshire" width="150" height="58" loading="lazy" decoding="async" />
     </div>
     <div><div className="degrees"><p><strong>MBA</strong><span>Distinction · 2015–2017</span></p><p><strong>BSc Computer Science</strong><span>First Class Honours · 2010–2013</span></p></div>
-      <details className="certifications"><summary>View certifications <Icon name="plus" /></summary><ul>{content.certifications.map(item => <li key={item}>{item}</li>)}</ul></details>
+      <h3 className="certifications-title" id="certifications-title">Certifications</h3>
+      <ul className="certifications" aria-labelledby="certifications-title" role="list">
+        {content.certifications.map(item => <li key={item}>{item}</li>)}
+      </ul>
     </div>
   </section>;
 }
