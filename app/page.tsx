@@ -51,16 +51,22 @@ function Experience() {
   </section>;
 }
 
+const careerTitles = ['Chief Technology Officer', 'Solution Architect', 'Seasoned Software Developer'];
+
 function Introduction() {
   return (
     <section className="hero wrap" aria-labelledby="intro">
       <div className="identity">
-        <p className="hero-roles">
-          <span className="sr-only">Chief Technology Officer, Solution Architect and Software Developer</span>
-          <span className="role-cycle" aria-hidden="true">
-            <span>Chief Technology Officer</span><span>Solution Architect</span><span>Software Developer</span>
-          </span>
-        </p>
+        <details className="hero-roles">
+          <summary>
+            <span className="sr-only">Career titles for John Wilson</span>
+            <span className="role-cycle" aria-hidden="true">
+              {careerTitles.map(title => <span key={title}>{title}</span>)}
+            </span>
+            <span className="role-list-label" aria-hidden="true">Career titles</span>
+          </summary>
+          <ul>{careerTitles.map(title => <li key={title}>{title}</li>)}</ul>
+        </details>
         <h1 id="intro">John <span>Wilson</span></h1>
       </div>
       <Portrait />
@@ -130,7 +136,7 @@ export default function Home() {
         <div className="wrap contact">
           <h2 id="contact-title">Get in touch</h2>
           <div className="contact-row">
-            <a className="contact-email text-link" href={`mailto:${content.email}`}>{content.email} <Icon name="arrow" /></a>
+            <a className="contact-email text-link" href={`mailto:${content.email}`}>Email John <Icon name="arrow" /></a>
             <div className="social">
               <a href={content.linkedin} rel="me">LinkedIn <Icon name="arrow" /></a>
               <a href={content.github} rel="me">GitHub <Icon name="arrow" /></a>

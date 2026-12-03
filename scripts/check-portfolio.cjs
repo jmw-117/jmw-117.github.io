@@ -37,6 +37,8 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   }
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   assert.equal(await js('getComputedStyle(document.documentElement).scrollBehavior'),'auto');
+  assert.equal(await js('getComputedStyle(document.querySelector(".role-cycle > span")).opacity'),'1','Primary title is hidden with reduced motion');
+  assert.equal(await js('document.querySelector(".contact-email").textContent.trim()'),'Email John');
   let found=false;
   for(let i=0;i<30;i++){
    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',windowsVirtualKeyCode:9});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',windowsVirtualKeyCode:9});
