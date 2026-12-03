@@ -1,0 +1,130 @@
+[
+  {
+    "slug": "when-an-ai-assistant-should-ask",
+    "category": "AI & data",
+    "title": "When the right AI answer is a question",
+    "summary": "Two policy documents give different answers. What should an assistant do before it advises a customer?",
+    "art": "policy",
+    "alt": "Two sheets of ruled paper seen through a glass indexing strip.",
+    "intro": "Consider a customer who asks whether a cancelled booking qualifies for a refund. The assistant finds two documents. One allows cancellations up to a day before arrival. The other makes a deposit non-refundable. Both came from the business. Neither says which rule governed this booking.",
+    "sections": [
+      {
+        "heading": "Find the missing fact",
+        "paragraphs": [
+          "A fluent answer is easy to produce here. A defensible answer depends on the booking date, the terms the customer accepted and whether a later amendment applied. Asking the customer to repeat the entire story would be wasteful. The useful question is narrower: which version of the terms was attached to the confirmation?",
+          "This changes the design of retrieval. Alongside the text of a policy, keep its effective date, scope and owner. A passage that resembles the question can be a poor basis for an answer if it applies to a different product or period."
+        ]
+      },
+      {
+        "heading": "Give uncertainty somewhere to go",
+        "paragraphs": [
+          "Where the booking record settles the matter, the assistant can explain the applicable clause and point to it. Where the record is incomplete, it can request the missing confirmation. Where two authorised sources still disagree, a named team needs enough context to decide. Passing a customer to a person with a blank conversation window only moves the work.",
+          "A useful handover contains the original question, the conflicting clauses and the one issue that remains open. The customer should leave that exchange knowing who is looking at it and what happens next."
+        ]
+      },
+      {
+        "heading": "Test the pause as carefully as the answer",
+        "paragraphs": [
+          "Before release, give the team three versions of the same booking: one with complete terms, one with a missing date and one with a genuine contradiction. Agree on the appropriate next action for each before showing anyone the model’s response. A test set made entirely of answerable questions rewards the wrong behaviour.",
+          "The product decision is how much authority the assistant receives when the evidence runs out. A well-placed question can save a customer from acting on a promise the business cannot honour."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "designing-for-a-partial-outage",
+    "category": "Architecture",
+    "title": "What can a customer still do during an outage?",
+    "summary": "A delayed settlement feed is a useful way to test which parts of a service can keep their promises.",
+    "art": "resilience",
+    "alt": "Two braided lines secured between metal cleats, one taut and one slack.",
+    "intro": "Imagine a business portal on the morning a settlement feed stops updating. Customers can sign in. Statements are available. Yesterday’s balance is still in the database. A green status light on the web server tells the operations team remarkably little about what a customer can safely do.",
+    "sections": [
+      {
+        "heading": "Start with the promise on the screen",
+        "paragraphs": [
+          "Downloading a statement for a closed month can still be useful. Displaying yesterday’s balance as money available to spend creates a different expectation. Submitting an instruction against that balance has a consequence that a stale chart does not.",
+          "Put those three actions on a page with the product owner. For each, write down the oldest acceptable data, what the customer should see when that threshold is crossed, and whether the action may continue. If the team cannot agree on a threshold, it has found a product decision disguised as an infrastructure setting."
+        ]
+      },
+      {
+        "heading": "Make the limited service intelligible",
+        "paragraphs": [
+          "A timestamp belongs beside the amount it describes. A statement download can carry on with its normal label. An instruction that cannot be validated needs a clear status before the customer presses submit. If an instruction can be queued, explain whether that reserves funds and how the customer will recognise acceptance.",
+          "There is a cost to every fallback. Queuing a request may help a customer finish their morning’s work, but someone must reconcile the queue when the feed returns. A smaller service with a clear recovery path can be the better choice."
+        ]
+      },
+      {
+        "heading": "Rehearse the return to normal",
+        "paragraphs": [
+          "In a test environment, pause the feed while someone plays the customer and someone else handles support. Let an instruction arrive just as updates resume. Can both people tell, from the same reference, whether it was received, accepted and completed? A dashboard coming back to green does not answer that question.",
+          "The most revealing output of this exercise is often one sentence of customer copy or one missing timestamp. Better architecture can begin with making an existing promise precise."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "write-the-handover-before-release",
+    "category": "Leadership",
+    "title": "Write the handover before the release",
+    "summary": "A support question can reveal a missing product decision while there is still time to change the design.",
+    "art": "handover",
+    "alt": "Brushed metal relay batons beside a dark navy carrying sleeve.",
+    "intro": "A new export feature is nearly ready. The demonstration is smooth: select a reporting period, choose a format and wait for the file. Then a support colleague asks what to tell a customer whose download never appears. It is a small question with an unusually good view of the whole system.",
+    "sections": [
+      {
+        "heading": "Follow one request past the demonstration",
+        "paragraphs": [
+          "The engineer knows where the job runs. The product manager knows what the button promises. Support knows that a customer who has waited ten minutes will often press it again. Ask those people to trace one request together, from the click to the moment the customer can open the file.",
+          "Sooner or later a gap appears. Perhaps the product cannot distinguish a request waiting in a queue from one that failed. Perhaps the only person who can find the job is the engineer who wrote it. Both are cheaper to discover while the interface can still change."
+        ]
+      },
+      {
+        "heading": "Write something the next person can use",
+        "paragraphs": [
+          "A useful handover can fit on a page. Record what the customer sees, which reference identifies the request, where its status is visible and who can decide to retry it. Include a sample support reply for the most ambiguous state. Writing that reply forces the team to choose words it can stand behind.",
+          "Keep the decision with the person who can make it. Giving support a retry button is reasonable when repeating the work is harmless. If a second export could send sensitive information to an old recipient, retrying needs a different owner and a fresh check."
+        ]
+      },
+      {
+        "heading": "Let someone else run the rehearsal",
+        "paragraphs": [
+          "Before launch, ask a colleague outside the build team to handle a deliberately delayed export using only the handover. Watch where they hesitate. Fixing an unclear status label may do more for the release than adding another paragraph to the runbook.",
+          "That rehearsal is also a leadership decision. It gives the people who carry the service after launch a chance to shape it before launch. A feature is easier to own when the team has already practised the ordinary work of looking after it."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "what-a-team-average-can-hide",
+    "category": "AI & data",
+    "title": "What a team average can hide",
+    "summary": "Two teams can report the same score and need very different conversations about workload.",
+    "art": "signals",
+    "alt": "Two groups of rods with unequal distributions meeting the same horizontal average.",
+    "intro": "On a five-point workload scale, imagine a team returning five scores of three. Now imagine another returning one, one, three, five and five. Both average three. The first group agrees about its experience. The second may contain two groups whose working weeks barely resemble each other.",
+    "sections": [
+      {
+        "heading": "Ask what the measure can support",
+        "paragraphs": [
+          "A manager looking only at the average might give both teams the same response. The useful question is what decision the measure was meant to inform. If the question is whether a rota is distributing difficult shifts fairly, the pattern across responses matters. If the question is how one person is coping, an aggregate survey cannot supply the answer.",
+          "A score should travel with its scale, the question people answered and enough context to interpret participation. A change after the wording or response group has changed deserves a different conversation from a change measured on the same basis."
+        ]
+      },
+      {
+        "heading": "Protect the conversation",
+        "paragraphs": [
+          "More detail is not automatically more useful. In a small team, combining a role, a shift and the timing of a comment may make a colleague recognisable. Putting names out of sight does little if everyone can infer who wrote the response.",
+          "Choose reporting groups and suppression rules before results are available. When a breakdown would expose individuals, widen the group or leave the breakdown out. A manager can still ask the whole team about shift allocation without displaying a chart that singles someone out."
+        ]
+      },
+      {
+        "heading": "Name the decision that follows",
+        "paragraphs": [
+          "For the hypothetical rota, an appropriate next step might be to review how demanding shifts are assigned, agree one change and revisit the same question after the next scheduling cycle. The team should know what was heard and what changed. Another survey sent without that conversation asks for trust without giving people a reason to offer it.",
+          "The dashboard has done its job when it helps a manager ask a better question and the team recognises the action that follows. The average is a starting point for that work."
+        ]
+      }
+    ]
+  }
+]

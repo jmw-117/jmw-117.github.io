@@ -8,7 +8,8 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
 (async () => {
  const dist=path.resolve('dist');
  const server=http.createServer((req,res)=>{
-   const name=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
+   const route=new URL(req.url,'http://localhost').pathname;
+   const name=route.endsWith('/') ? route.slice(1)+'index.html' : route.slice(1);
    const file=path.join(dist,name);
    if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
    if(name.endsWith('html'))res.setHeader('Content-Type','text/html; charset=utf-8');
@@ -45,6 +46,20 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await js('document.activeElement.matches(":focus-visible")'),true);
   assert.equal(await js('document.querySelector(".project-links a:last-child").href'),'https://github.com/jmw-117/compass-web');
   const cv=await js('document.querySelector("a[download]").href');assert.equal((await fetch(cv)).status,200);
+  const stories=await js('[...document.querySelectorAll(".story a")].map(link=>({href:link.href,title:link.querySelector("h3").textContent}))');
+  assert.equal(stories.length,4,'Expected four original insights');
+  for(const {href,title} of stories){
+   const response=await fetch(href);
+   assert.equal(response.status,200,href);
+   const html=await response.text();
+   assert.ok(html.includes('<h1>'+title+'</h1>'),title);
+   assert.ok(html.includes('href="/#insights"'),'Missing return link in '+href);
+   assert.ok(!html.includes('<script'),'Unexpected client script in '+href);
+  }
+  await call('Emulation.setDeviceMetricsOverride',{width:320,height:850,deviceScaleFactor:1,mobile:false});
+  await js('document.querySelector(".site-header nav a[href=\\"#insights\\"]").click()');
+  assert.equal(await js('document.querySelector("#insights").getBoundingClientRect().top >= document.querySelector(".site-header").getBoundingClientRect().bottom - 1'),true,'Sticky menu covers Insights on mobile');
   console.log('Portfolio passed at 320, 375, 768 and 1280px. Keyboard, reduced motion, project links and CV download passed.');
+  console.log('Four static insights, return links and mobile sticky menu passed.');
  }finally{ws?.close();browser.kill();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
