@@ -32,8 +32,9 @@ John combines AI platform development, cloud architecture and engineering leader
 
 - **MBA**, Distinction — University of Staffordshire, 2015–2017
 - **BSc Computer Science**, First Class Honours — University of Staffordshire, 2010–2013
-- Microsoft Azure Solutions Architect Expert
-- Google Cloud Platform (GCP) Certified
+- Microsoft Azure Solutions Architect
+- Google Cloud Platform (GCP)
+- Databricks Gen-AI Fundamentals
 - Databricks AI Agents Fundamentals
 - Certified SAFe 4 Scrum Master
 
