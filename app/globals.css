@@ -459,7 +459,7 @@ button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px so
   .enhanced-ui .brand span { display: inline; }
   .command-trigger { margin-left: auto; gap: 7px; min-height: 40px; padding-inline: 12px; }
   .mobile-menu-label { display: inline; font-size: .875rem; }
-  .intro-contours { width: 53%; height: 55%; color: #d3d8d3; }
+  .intro-contours { width: 53%; height: clamp(9rem, 45vw, 11rem); color: #d3d8d3; }
 }
 @media print { .command-trigger, #commands, .contact-drawing, .compass-film { display: none !important; } }
 
