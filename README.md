@@ -12,13 +12,13 @@ August 2023 – Present
 
 Technology strategy, architecture and delivery for AI wellbeing platforms.
 
-**Technical Lead & Senior Software Developer — SEB**
+**Senior Software Developer / Front-End & DevOps Technical Lead — Skandinaviska Enskilda Banken (SEB)**
 
 May 2017 – June 2023
 
 Enterprise banking portals and cloud modernisation.
 
-**Software Developer — IRIS Corporation**
+**Senior Software Developer — IRIS Corporation Berhad**
 
 August 2013 – April 2017
 
@@ -40,6 +40,6 @@ John combines AI platform development, cloud architecture and engineering leader
 
 ## Connect
 
-Open to opportunities in technology leadership, solution architecture and software development.
+Open to CTO, solution architecture and AI transformation roles · Nairobi · remote or relocation.
 
 [View résumé](https://jmw-117.github.io/) · [Download CV](https://jmw-117.github.io/John_Wilson_CV.pdf) · [LinkedIn](https://www.linkedin.com/in/johnwilsonm/) · [Email](mailto:jmw.wilson@icloud.com)

@@ -75,8 +75,6 @@ h1 { color: var(--navy); font-size: clamp(2.75rem, 1.5rem + 5.5vw, 5.75rem); fon
   34% { opacity: 0; transform: scale(1.08); }
 }
 .portrait-photo { position: absolute; inset: 14%; display: block; width: 72%; height: 72%; object-fit: cover; object-position: center 42%; border-radius: 50%; }
-.portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
-.portrait-label { font-family: var(--font-sans); font-size: 18px; font-weight: 700; letter-spacing: .7px; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
 .button, .text-link { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; font-weight: 600; }
 .button { padding: var(--space-3) var(--space-6); background: var(--navy); color: var(--white); border-radius: var(--radius); transition: background-color var(--transition); }
@@ -121,10 +119,6 @@ details[open] > summary .icon { transform: rotate(45deg); }
 .contact { padding-block: var(--space-20) var(--space-16); }
 .contact h2 { margin-bottom: var(--space-4); }
 .contact-email { font-size: clamp(1.125rem, .875rem + 1vw, 1.625rem); font-weight: 500; overflow-wrap: anywhere; }
-.contact-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); }
-.social { display: flex; gap: var(--space-8); flex-wrap: wrap; }
-.social a { display: inline-flex; align-items: center; gap: var(--space-3); font-size: 14px; min-height: 44px; }
-.social .icon { width: 16px; height: 16px; }
 footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); padding-block: var(--space-6); border-top: 1px solid var(--line-dark); color: #c3cbd5; font-size: 13px; }
 footer a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; }
 footer .icon { width: 16px; height: 16px; }
@@ -145,7 +139,6 @@ main:focus { outline: none; }
   .project-preview { align-self: center; }
   .section { padding-block: var(--space-16); }
   h2 { margin-bottom: var(--space-8); }
-  .contact-row { align-items: flex-start; flex-direction: column; gap: var(--space-4); }
 }
 
 @media (max-width: 40rem) {
@@ -174,7 +167,6 @@ main:focus { outline: none; }
   .company-logo { grid-row: auto; height: 48px; margin-bottom: var(--space-2); }
   .company-logo img { width: 120px; height: 48px; }
   .career-date { grid-column: 1; }
-  .social { gap: var(--space-4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -218,9 +210,35 @@ main:focus { outline: none; }
 .degrees strong, .degrees span { display: block; }
 .degrees strong { font-size: var(--text-role); font-weight: 600; }
 .degrees span { color: var(--muted); font-size: var(--text-body); }
-.certifications-title { margin: var(--space-6) 0 var(--space-3); font-size: var(--text-body); font-weight: 600; }
-.certifications { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.certifications li { max-width: 100%; padding: .375em .875em; border: 1px solid var(--line); border-radius: 1.25em; background: var(--paper); color: var(--navy); font-size: 1rem; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+.certifications-title { margin: var(--space-6) 0 var(--space-4); font-size: var(--text-body); font-weight: 600; }
+.certifications {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.5rem), 1fr));
+  gap: var(--space-3) var(--space-6);
+  max-width: 42rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.certifications li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 21rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid #bfc4c9;
+  border-bottom-color: #a5abb1;
+  border-radius: 1.5rem;
+  background: linear-gradient(174deg, #fff 0%, #f3f4f5 40%, #e3e5e7 56%, #f7f8f9 100%);
+  box-shadow: inset 0 1px 0 #fff;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.certification-mark { display: block; width: 1.25rem; height: 1.5rem; color: var(--graphite); }
 
 .expertise h2 span { font-weight: 450; }
 .disciplines { border-bottom: 1px solid var(--line-dark); }
@@ -316,4 +334,134 @@ main:focus { outline: none; }
   .story-grid { grid-template-columns: repeat(2,1fr); }
   .story { break-inside: avoid; }
 }
-</style></head><body><link rel="preload" as="image" imageSrcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" imageSizes="(max-width: 960px) 100vw, 960px"/><a class="skip" href="#main">Skip to content</a><header class="site-header navy"><div class="wrap header"><a class="brand" href="/#main" aria-label="John Wilson, executive résumé"><strong>JW</strong><span>Executive résumé</span></a><nav aria-label="Main navigation"><a href="/#portfolio">Portfolio</a><a href="/#experience">Experience</a><a href="/#insights">Insights</a><a href="/#contact">Contact</a></nav></div></header><main id="main" tabindex="-1" class="reader wrap"><article><header class="reader-head"><a class="back-link" href="/#insights">← All insights</a><p class="eyebrow">Architecture</p><h1>What can a customer still do during an outage?</h1><p class="reader-deck">A delayed settlement feed is a useful way to test which parts of a service can keep their promises.</p><p class="byline">John Wilson <span aria-hidden="true">·</span> <time dateTime="2026-12-03">3 December 2026</time></p></header><img class="editorial-cover" src="/editorial/resilience-512.webp" srcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" sizes="(max-width: 960px) 100vw, 960px" width="1024" height="576" alt="Two braided lines secured between metal cleats, one taut and one slack." loading="eager" decoding="async"/><div class="reader-body"><p class="reader-intro">Imagine a business portal on the morning a settlement feed stops updating. Customers can sign in. Statements are available. Yesterday’s balance is still in the database. A green status light on the web server tells the operations team remarkably little about what a customer can safely do.</p><section><h2>Start with the promise on the screen</h2><p>Downloading a statement for a closed month can still be useful. Displaying yesterday’s balance as money available to spend creates a different expectation. Submitting an instruction against that balance has a consequence that a stale chart does not.</p><p>Put those three actions on a page with the product owner. For each, write down the oldest acceptable data, what the customer should see when that threshold is crossed, and whether the action may continue. If the team cannot agree on a threshold, it has found a product decision disguised as an infrastructure setting.</p></section><section><h2>Make the limited service intelligible</h2><p>A timestamp belongs beside the amount it describes. A statement download can carry on with its normal label. An instruction that cannot be validated needs a clear status before the customer presses submit. If an instruction can be queued, explain whether that reserves funds and how the customer will recognise acceptance.</p><p>There is a cost to every fallback. Queuing a request may help a customer finish their morning’s work, but someone must reconcile the queue when the feed returns. A smaller service with a clear recovery path can be the better choice.</p></section><section><h2>Rehearse the return to normal</h2><p>In a test environment, pause the feed while someone plays the customer and someone else handles support. Let an instruction arrive just as updates resume. Can both people tell, from the same reference, whether it was received, accepted and completed? A dashboard coming back to green does not answer that question.</p><p>The most revealing output of this exercise is often one sentence of customer copy or one missing timestamp. Better architecture can begin with making an existing promise precise.</p></section></div></article><nav class="read-next" aria-label="More insights"><a class="back-link" href="/#insights">← All insights</a><a href="/insights/write-the-handover-before-release/"><small>Read next</small>Write the handover before the release <span aria-hidden="true">→</span></a></nav></main></body></html>
+:root { --surface: #fcfbf9; --ink-accent: #315e62; --bright-accent: #a3cdca; --badge-ink: #19232e; }
+body { background: var(--surface); }
+.availability { color: var(--ink-accent); font-weight: 600; max-width: 55ch; margin: 0 0 var(--space-6); }
+.hero-description { margin-bottom: var(--space-3); }
+.portrait { padding: 4px; background: linear-gradient(140deg,#9ca6ae,#fff 28%,#586674 48%,#eff1f2 67%,#87929d); }
+.portrait-photo { position: static; width: 100%; height: 100%; border: 3px solid #fff; object-position: center 37%; }
+#experience { padding-block: clamp(2.5rem,5vw,4.5rem); }
+#experience h2 { margin-bottom: var(--space-8); }
+.career { padding-block: var(--space-6); grid-template-columns: 9rem minmax(0,1fr) 11rem; gap: var(--space-6); align-items: start; }
+.career-copy p { font-size: 1rem; line-height: 1.58; }
+.career-copy p + p { margin-top: var(--space-2); }
+.career-date { font-size: 1rem; }
+.company-logo { display: grid; place-items: center; width: 8.5rem; height: 4rem; padding: 9px 14px; border: 1px solid #d9dee1; border-radius: 7px; background: #fff; }
+.company-logo img { width: 100%; height: 100%; min-height: 0; object-position: center; }
+.education { padding-block: var(--space-8) var(--space-12); }
+.education > div { min-width: 0; }
+.education-identity img { width: 150px; background: #fff; border-radius: 4px; padding: 5px; }
+.compass-film { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: contain; background: #f6f6f5; border-radius: var(--radius); }
+.radar { padding-block: var(--space-8) var(--space-12); border-top: 1px solid var(--line-dark); }
+.radar h2 { margin: var(--space-2) 0; }
+.radar-intro { max-width: 62ch; color: var(--on-navy); }
+.study-grid { display: grid; gap: var(--space-3); }
+.study { border: 1px solid #354454; background: #142233; border-radius: var(--radius); overflow: clip; }
+.study summary { display: grid; grid-template-columns: minmax(7rem,1.1fr) minmax(7rem,1.2fr) minmax(0,2.6fr) auto; gap: var(--space-6); align-items: center; padding: var(--space-4) var(--space-6); }
+.study summary:hover { text-decoration: none; }
+.study-kind, .study-action { color: var(--bright-accent); font-size: .875rem; }
+.study summary strong { font-size: clamp(1.2rem,1.6vw,1.5rem); line-height: 1.24; letter-spacing: -.025em; }
+.study-diagram { width: 100%; max-height: 4.5rem; color: #d9e7e8; }
+.diagram-track { stroke: #82abaa; }
+.study-action { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.study[open] .disclosure-sign::after { transform: none; }
+.study-body { padding: 0 var(--space-6) var(--space-4); }
+.study-body ol { display: flex; gap: var(--space-2); flex-wrap: wrap; padding: var(--space-4) 0 0; margin: 0; border-top: 1px solid var(--line-dark); list-style: none; font: .82rem/1.5 var(--font-mono); color: var(--bright-accent); }
+.study-body li + li::before { content: "→"; margin-right: var(--space-2); }
+.study-body .case-story { display: grid; grid-template-columns: .85fr 1.3fr 1fr; gap: var(--space-6); }
+.study-body h3 { font-size: 1.05rem; }
+.study-body p { color: var(--on-navy); font-size: .95rem; }
+.contact { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: var(--space-12); }
+.contact-drawing { width: 108px; height: 50px; color: var(--bright-accent); margin-bottom: var(--space-3); }
+.contact h2 { margin-bottom: var(--space-2); }
+.contact-intro p { color: var(--on-navy); margin: 0; }
+.contact-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 var(--space-6); }
+.contact-links a { display: grid; grid-template-columns: 20px 1fr auto; gap: var(--space-3); align-items: center; min-height: 64px; border-bottom: 1px solid var(--line-dark); font-size: 1rem; font-weight: 550; }
+.contact-links svg, .contact-links a > span:last-child { color: var(--bright-accent); }
+.enhanced { display: none; }
+.enhanced-ui .command-trigger, .enhanced-ui .skip { display: inline-flex; }
+.header nav { margin-left: auto; }
+.command-trigger, .theme-switch, .command-head button { font: inherit; cursor: pointer; }
+.command-trigger { align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding-inline: 9px; color: #f0f4f6; background: transparent; border: 1px solid #586778; border-radius: var(--radius); }
+.command-trigger kbd { font-size: .8rem; }
+#commands { width: min(30rem,calc(100% - 32px)); max-height: min(80dvh,42rem); color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: var(--space-6); }
+#commands::backdrop { background: rgb(8 17 29 / .58); }
+.command-head, .command-results a { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.command-head h2 { font-size: 1.5rem; margin: 0; }
+.command-head button, .theme-switch { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); min-height: 36px; padding-inline: 12px; }
+#command-query { width: 100%; margin-block: 16px 8px; color: var(--text); background: var(--surface); border: 1px solid var(--muted); border-radius: var(--radius); padding: 11px; font: inherit; }
+.command-results { list-style: none; padding: 0; margin: 0 0 12px; }
+.command-results a { min-height: 38px; padding: 4px 8px; }
+.command-results a:hover, .command-results a:focus-visible { background: var(--paper); }
+.theme-switch[aria-pressed="true"] { border-color: var(--bright-accent); }
+button:focus-visible, input:focus-visible, video:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+.navy button:focus-visible { outline-color: var(--bright-accent); }
+[data-theme="dark"] { color-scheme: dark; --surface: #172230; --paper: #223141; --text: #e7ebee; --muted: #bfccd5; --line: #485564; --ink-accent: #a3cdca; --accent-ink: #b4cdd8; }
+[data-theme="dark"] :is(h1,.topic-filter input:checked + span) { color: var(--text); }
+[data-theme="dark"] .topic-filter input:checked + span { border-color: var(--bright-accent); }
+[data-theme="dark"] .button { border: 1px solid #78919c; }
+.certifications li { color: var(--badge-ink); }
+.step-lights circle { fill: var(--bright-accent); opacity: .42; }
+@keyframes arrive { from { opacity: .75; transform: translateY(5px); } }
+@media (prefers-reduced-motion: no-preference) {
+  body, #commands { transition: color 200ms ease, background-color 240ms ease; }
+  .arrived:not(.system-figure) { animation: arrive .28s ease-out; }
+  .study, .story > a, .contact-links a { transition: transform .18s ease, box-shadow .18s ease; }
+  @media (hover: hover) {
+    .study:hover, .story > a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(14 24 40 / .08); }
+    .contact-links a:hover { transform: translateY(-2px); }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    :is(.project-note,.discipline,.study)::details-content { interpolate-size: allow-keywords; block-size: 0; overflow: clip; transition: block-size .24s ease, content-visibility .24s allow-discrete; }
+    :is(.project-note,.discipline,.study)[open]::details-content { block-size: auto; }
+  }
+}
+@media (max-width: 60rem) {
+  .career { grid-template-columns: 8.5rem minmax(0,1fr); }
+  .study-grid { gap: 10px; }
+  .study summary { padding: 16px; }
+}
+@media (max-width: 44rem) {
+  .study-grid, .contact { grid-template-columns: 1fr; }
+  .education { grid-template-columns: minmax(0,1fr); }
+  .education-identity img { width: min(36%, 130px); }
+  .study summary { grid-template-columns: minmax(0,1fr) 90px; align-items: center; gap: var(--space-2) var(--space-3); }
+  .study-body .case-story { display: block; }
+  .study-diagram { grid-column: 2; grid-row: 1 / 3; }
+  .study-action { grid-column: 1 / -1; }
+  .contact { gap: 24px; }
+}
+@media (max-width: 40rem) {
+  .career { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .company-logo { grid-row: auto; width: 7.25rem; height: 3rem; }
+  .career-date { grid-column: 1; }
+  .header { gap: 7px; }
+  .command-trigger { min-width: 32px; padding-inline: 4px; }
+  .command-trigger kbd { display: none; }
+}
+@media (max-width: 23rem) {
+  .header nav { gap: 5px; }
+  .header nav a { font-size: .76rem; }
+  .contact-links { gap: 0 12px; }
+}
+@media print { .command-trigger, #commands, .contact-drawing, .compass-film { display: none !important; } }
+
+.project-history { padding-bottom: var(--space-8); }
+.project-history h3 { font-size: var(--text-role); margin-bottom: var(--space-4); }
+.delivery-timeline { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); list-style: none; margin: 0; padding: 0; }
+.delivery-timeline li { position: relative; padding: var(--space-4) var(--space-6) 0 0; border-top: 1px solid #567174; }
+.delivery-timeline li::before { content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--bright-accent); }
+.delivery-timeline time { font: .85rem/1.5 var(--font-mono); color: var(--bright-accent); }
+.delivery-timeline p, .radar-history .delivery-timeline p { font-size: 1rem; line-height: 1.5; color: var(--on-navy); margin: var(--space-2) 0 0; }
+.radar-history { margin-top: var(--space-6); }
+.radar-history .delivery-timeline { margin-block: var(--space-3) var(--space-4); }
+.radar-history[open] .disclosure-sign::after { transform: none; }
+.case-story { margin: var(--space-4) 0; }
+.case-story dt { font-size: .95rem; font-weight: 650; margin: var(--space-4) 0 var(--space-1); color: var(--bright-accent); }
+.case-story dd { margin: 0; font-size: 1rem; line-height: 1.55; color: var(--on-navy); }
+@media (max-width: 44rem) {
+  .delivery-timeline { display: block; }
+  .delivery-timeline li { padding: 0 0 var(--space-4) var(--space-4); border-top: 0; border-left: 1px solid #567174; }
+  .delivery-timeline li::before { top: .4em; left: -4px; }
+}
+</style><script src="/resume.js" defer></script></head><body><link rel="preload" as="image" imageSrcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" imageSizes="(max-width: 960px) 100vw, 960px"/><button class="skip enhanced" type="button" data-skip="true">Skip to content</button><header class="site-header navy"><div class="wrap header"><a aria-description="Opens in a new tab" class="brand" href="/#main" aria-label="John Wilson, executive résumé" target="_blank" rel="noopener noreferrer"><strong>JW</strong><span>Executive résumé</span></a><nav aria-label="Main navigation"><a aria-description="Opens in a new tab" href="/#portfolio" target="_blank" rel="noopener noreferrer">Portfolio</a><a aria-description="Opens in a new tab" href="/#experience" target="_blank" rel="noopener noreferrer">Experience</a><a aria-description="Opens in a new tab" href="/#insights" target="_blank" rel="noopener noreferrer">Insights</a><a aria-description="Opens in a new tab" href="/#contact" target="_blank" rel="noopener noreferrer">Contact</a></nav><button class="command-trigger enhanced" type="button" aria-haspopup="dialog" aria-controls="commands" aria-label="Search site navigation" title="Search navigation (Ctrl or Command + K)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><kbd>⌘K</kbd></button><dialog id="commands" aria-labelledby="command-title"><div class="command-head"><h2 id="command-title">Navigate</h2><button type="button" data-close="true" aria-label="Close navigation">×</button></div><input type="search" id="command-query" autoComplete="off" aria-label="Find a section" placeholder="Find a section…"/><ul class="command-results"><li><a aria-description="Opens in a new tab" href="/#portfolio" target="_blank" rel="noopener noreferrer">Portfolio<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#job-radar" target="_blank" rel="noopener noreferrer">Job Radar<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#experience" target="_blank" rel="noopener noreferrer">Career Experience<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#education" target="_blank" rel="noopener noreferrer">Education<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#certifications-title" target="_blank" rel="noopener noreferrer">Certifications<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#expertise" target="_blank" rel="noopener noreferrer">Strategy. Systems. Software.<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#insights" target="_blank" rel="noopener noreferrer">Insights<span aria-hidden="true">↗</span></a></li><li><a aria-description="Opens in a new tab" href="/#contact" target="_blank" rel="noopener noreferrer">Get in touch<span aria-hidden="true">↗</span></a></li></ul><p class="command-empty" role="status" hidden="">No matching sections.</p><button class="theme-switch" type="button" aria-pressed="false">Dark appearance</button></dialog></div></header><main id="main" tabindex="-1" class="reader wrap"><article><header class="reader-head"><a aria-description="Opens in a new tab" class="back-link" href="/#insights" target="_blank" rel="noopener noreferrer">← All insights</a><p class="eyebrow">Architecture</p><h1>What can a customer still do during an outage?</h1><p class="reader-deck">A delayed settlement feed is a useful way to test which parts of a service can keep their promises.</p><p class="byline">John Wilson <span aria-hidden="true">·</span> <time dateTime="2026-12-03">3 December 2026</time></p></header><img class="editorial-cover" src="/editorial/resilience-512.webp" srcSet="/editorial/resilience-512.webp 512w, /editorial/resilience-1024.webp 1024w" sizes="(max-width: 960px) 100vw, 960px" width="1024" height="576" alt="Two braided lines secured between metal cleats, one taut and one slack." loading="eager" decoding="async"/><div class="reader-body"><p class="reader-intro">Imagine a business portal on the morning a settlement feed stops updating. Customers can sign in. Statements are available. Yesterday’s balance is still in the database. A green status light on the web server tells the operations team remarkably little about what a customer can safely do.</p><section><h2>Start with the promise on the screen</h2><p>Downloading a statement for a closed month can still be useful. Displaying yesterday’s balance as money available to spend creates a different expectation. Submitting an instruction against that balance has a consequence that a stale chart does not.</p><p>Put those three actions on a page with the product owner. For each, write down the oldest acceptable data, what the customer should see when that threshold is crossed, and whether the action may continue. If the team cannot agree on a threshold, it has found a product decision disguised as an infrastructure setting.</p></section><section><h2>Make the limited service intelligible</h2><p>A timestamp belongs beside the amount it describes. A statement download can carry on with its normal label. An instruction that cannot be validated needs a clear status before the customer presses submit. If an instruction can be queued, explain whether that reserves funds and how the customer will recognise acceptance.</p><p>There is a cost to every fallback. Queuing a request may help a customer finish their morning’s work, but someone must reconcile the queue when the feed returns. A smaller service with a clear recovery path can be the better choice.</p></section><section><h2>Rehearse the return to normal</h2><p>In a test environment, pause the feed while someone plays the customer and someone else handles support. Let an instruction arrive just as updates resume. Can both people tell, from the same reference, whether it was received, accepted and completed? A dashboard coming back to green does not answer that question.</p><p>The most revealing output of this exercise is often one sentence of customer copy or one missing timestamp. Better architecture can begin with making an existing promise precise.</p></section></div></article><nav class="read-next" aria-label="More insights"><a aria-description="Opens in a new tab" class="back-link" href="/#insights" target="_blank" rel="noopener noreferrer">← All insights</a><a aria-description="Opens in a new tab" href="/insights/write-the-handover-before-release/" target="_blank" rel="noopener noreferrer"><small>Read next</small>Write the handover before the release <span aria-hidden="true">→</span></a></nav></main></body></html>

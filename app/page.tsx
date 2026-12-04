@@ -1,3 +1,7 @@
+import { SiteLink } from '../components/resume/site-link';
+import { Contact } from '../components/resume/contact';
+import { JobRadar } from '../components/resume/job-radar';
+import { Timeline } from '../components/resume/timeline';
 import type { ReactNode } from 'react';
 import content from '../lib/site-content.json';
 import { SiteHeader } from '../components/resume/header';
@@ -17,25 +21,13 @@ function Icon({ name }: { name: IconName }) {
 }
 
 function CVLink({ className = '' }: { className?: string }) {
-  return <a className={className} href={content.cv} download="John_Wilson_CV.pdf"><Icon name="download" />Download CV</a>;
+  return <SiteLink className={className} href={content.cv} type="application/pdf"><Icon name="download" />Open CV</SiteLink>;
 }
 
 function Portrait() {
   return <div className="portrait-wrap">
-    <div className="portrait" role="img" aria-label="John Wilson — open to work">
-      <img className="portrait-photo" src="/john-wilson.jpg" alt="" width="294" height="336" fetchPriority="high" decoding="async" />
-      <svg className="portrait-frame" viewBox="0 0 210 210" width="210" height="210" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="availability-ring" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="58%" stopColor="var(--available)" />
-            <stop offset="74%" stopColor="var(--frame-neutral)" />
-          </linearGradient>
-          <path id="availability-label" d="M11 105a94 94 0 0 0 188 0" />
-        </defs>
-        <circle cx="105" cy="105" r="103.5" fill="none" stroke="var(--white)" strokeWidth="3" />
-        <circle cx="105" cy="105" r="89" fill="none" stroke="url(#availability-ring)" strokeWidth="28" />
-        <text className="portrait-label" fill="var(--white)"><textPath href="#availability-label" startOffset="50%" textAnchor="middle">#OPENTOWORK</textPath></text>
-      </svg>
+    <div className="portrait">
+      <img className="portrait-photo" src="/john-wilson.jpg" alt="John Wilson" width="294" height="336" fetchPriority="high" decoding="async" />
     </div>
   </div>;
 }
@@ -45,7 +37,7 @@ function Experience() {
     <h2 id="experience-title">Career Experience</h2>
     <div className="careers">{content.careers.map(career => <article className="career" key={career.company}>
       <div className="company-logo"><img src={career.logo} alt={career.company} width="150" height="72" loading="lazy" decoding="async" /></div>
-      <div className="career-copy"><h3>{career.role}</h3><p>{career.summary}</p></div>
+      <div className="career-copy"><h3>{career.role}</h3><p>{career.summary}</p><p>{career.result}</p></div>
       <p className="career-date">{career.dates}</p>
     </article>)}</div>
   </section>;
@@ -67,10 +59,11 @@ function Introduction() {
       </div>
       <Portrait />
       <div className="hero-copy">
-        <p className="hero-description">I lead engineering at ImBalance, building AI platforms for workplace wellbeing. My earlier work spans enterprise banking and national identity systems.</p>
+        <p className="hero-description">My work spans AI platforms for workplace wellbeing, enterprise banking and national identity systems.</p>
+        <p className="availability">Open to CTO, solution architecture and AI transformation roles · Nairobi · remote or relocation.</p>
         <div className="actions">
           <CVLink className="button" />
-          <a className="text-link" href="#portfolio">View my work <Icon name="arrow" /></a>
+          <SiteLink className="text-link" href="#portfolio">View my work <Icon name="arrow" /></SiteLink>
         </div>
       </div>
     </section>
@@ -86,23 +79,32 @@ function Portfolio() {
           <h2 id="compass-title">Silverspark Compass</h2>
           <p>I built Compass for Silverspark Consulting to help business owners decide where to start with AI. Their answers become a PDF with three priority actions.</p>
           <div className="project-links actions">
-            <a className="text-link" href={`${content.origin}/compass-web/`}>Try Compass <Icon name="arrow" /></a>
-            <a className="text-link source-link" href="https://github.com/jmw-117/compass-web">View source</a>
+            <SiteLink className="text-link" href={`${content.origin}/compass-web/`}>Try Compass <Icon name="arrow" /></SiteLink>
+            <SiteLink className="text-link source-link" href="https://github.com/jmw-117/compass-web">View source</SiteLink>
           </div>
         </div>
         <figure className="project-preview">
-          <picture>
-            <source media="(max-width: 600px)" srcSet="/compass-profile-mobile.webp" width="812" height="606" />
-            <img src="/compass-profile.webp" width="876" height="525" alt="The assessment begins by asking the business owner to describe their organisation." decoding="async" />
-          </picture>
-          <figcaption>Compass assessment · Organisation profile</figcaption>
+          <video className="compass-film" muted loop playsInline controls preload="none" poster="/compass-profile.webp" aria-label="Compass assessment demonstration with a sample PDF report"><source src="/compass-assessment.mp4" type="video/mp4" /></video>
+          <figcaption>Compass assessment · From profile to PDF · 9 seconds</figcaption>
         </figure>
         <details className="project-note">
           <summary>How I designed the assessment <Icon name="plus" /></summary>
-          <p>Compass scores 14 readiness answers separately from questions about the proposed use. A business with strong systems may still need specialist review before using AI to rank job applicants.</p>
+          <dl className="case-story">
+            <dt>The problem</dt><dd>A readiness score alone cannot tell a business owner which AI use to try first or when a decision needs human review.</dd>
+            <dt>What I built</dt><dd>Compass pairs 14 readiness questions with a separate safety check. The business goal, answers and safeguards feed into a PDF with three priority actions.</dd>
+            <dt>Lessons learnt</dt><dd>Keep readiness and risk separate. A team may have the skills to run a pilot while its proposed use still needs specialist review.</dd>
+          </dl>
           <p className="project-stack">React · TypeScript · In-browser scoring</p>
         </details>
       </div>
+      <div className="wrap project-history"><h3>How Compass took shape</h3>
+        <Timeline milestones={[
+          {date:'2026-11-22',label:'22 Nov 2026',description:'Linked eight business goals to the measures used in the action plan.'},
+          {date:'2026-11-23',label:'23 Nov 2026',description:'Carried safety decisions and supporting evidence into the executive report.'},
+          {date:'2026-11-24',label:'24 Nov 2026',description:'Added an optional handoff so an owner could share the finished PDF.'}
+        ]}/>
+      </div>
+      <JobRadar />
     </section>
   );
 }
@@ -115,7 +117,14 @@ function Education() {
     <div><div className="degrees"><p><strong>MBA</strong><span>Distinction · 2015–2017</span></p><p><strong>BSc Computer Science</strong><span>First Class Honours · 2010–2013</span></p></div>
       <h3 className="certifications-title" id="certifications-title">Certifications</h3>
       <ul className="certifications" aria-labelledby="certifications-title" role="list">
-        {content.certifications.map(item => <li key={item}>{item}</li>)}
+        {content.certifications.map(item => <li key={item}>
+          <svg className="certification-mark" width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+            <path d="m5.7 14.1-1.4 7 3.1-1.9 2 2.6 1.1-5.8m3.6-2 1.6 7.1-3.1-1.9-1 1.3" />
+            <circle cx="10" cy="9" r="6.6" />
+            <path d="m7.1 9 1.9 1.9 3.9-4" />
+          </svg>
+          <span>{item}</span>
+        </li>)}
       </ul>
     </div>
   </section>;
@@ -131,20 +140,8 @@ export default function Home() {
       <Education />
       <Expertise />
       <Insights />
-      <section id="contact" className="navy" aria-labelledby="contact-title">
-        <div className="wrap contact">
-          <h2 id="contact-title">Get in touch</h2>
-          <div className="contact-row">
-            <a className="contact-email text-link" href={`mailto:${content.email}`}>Email John <Icon name="arrow" /></a>
-            <div className="social">
-              <a href={content.linkedin} rel="me">LinkedIn <Icon name="arrow" /></a>
-              <a href={content.github} rel="me">GitHub <Icon name="arrow" /></a>
-              <CVLink />
-            </div>
-          </div>
-        </div>
-      </section>
+      <Contact />
     </main>
-    <div className="navy"><footer className="wrap"><span>© {new Date().getFullYear()} John Wilson</span><a href="#main">Back to top <Icon name="up" /></a></footer></div>
+    <div className="navy"><footer className="wrap"><span>© {new Date().getFullYear()} John Wilson</span><SiteLink href="#main">Back to top <Icon name="up" /></SiteLink></footer></div>
   </>;
 }
