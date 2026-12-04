@@ -1,4 +1,3 @@
-import { SiteLink } from './site-link';
 import { NavigationTools } from './navigation';
 
 export function SiteHeader({ home = false }: { home?: boolean }) {
@@ -7,12 +6,12 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
     <>
       <button className="skip enhanced" type="button" data-skip>Skip to content</button>
       <header className="site-header navy"><div className="wrap header">
-        <SiteLink className="brand" href={root + '#main'} aria-label="John Wilson, executive résumé">
-          <strong>JW</strong><span>Executive résumé</span>
-        </SiteLink>
+        <a className="brand" href={root + '#main'} aria-label="John Wilson, Executive Resume">
+          <strong>JW</strong><span>Executive Resume</span>
+        </a>
         <nav aria-label="Main navigation">
           {['Portfolio', 'Experience', 'Insights', 'Contact'].map(label =>
-            <SiteLink key={label} href={root + '#' + label.toLowerCase()}>{label}</SiteLink>
+            <a key={label} href={root + '#' + label.toLowerCase()}>{label}</a>
           )}
         </nav>
         <NavigationTools />

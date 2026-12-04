@@ -1,4 +1,3 @@
-import { SiteLink } from './site-link';
 const disciplines = [
   { id: 'ai', name: 'AI Platforms', short: 'Ground an answer in evidence.', stack: 'Agentic AI · RAG · MCP',
     detail: 'A useful assistant retrieves the policy that applied to the customer, checks its scope and hands unclear cases to a person with the evidence attached.',
@@ -52,7 +51,7 @@ export function Expertise() {
           </svg><span>{item.name}</span>
           <span className="discipline-short">{item.short}</span><span className="disclosure-sign" aria-hidden="true" /></summary>
           <div className="discipline-panel"><div><p>{item.detail}</p><p className="tools-line">{item.stack}</p>
-            <SiteLink className="editorial-link" href={item.link}>{item.linkLabel} <span aria-hidden="true">→</span></SiteLink>
+            <a className="editorial-link" href={item.link}>{item.linkLabel} <span aria-hidden="true">→</span></a>
           </div><Diagram item={item}/></div>
         </details>)}</div>
     </div>
