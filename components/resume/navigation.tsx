@@ -10,7 +10,7 @@ export function NavigationTools() {
   return <>
     <button className="command-trigger enhanced" type="button" aria-haspopup="dialog" aria-controls="commands" aria-label="Search site navigation" title="Search navigation (Ctrl or Command + K)">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
-      <kbd>⌘K</kbd>
+      <kbd>⌘K</kbd><span className="mobile-menu-label">Navigate</span>
     </button>
     <dialog id="commands" aria-labelledby="command-title">
       <div className="command-head"><h2 id="command-title">Navigate</h2><button type="button" data-close aria-label="Close navigation">×</button></div>

@@ -29,6 +29,7 @@ function Portrait() {
     <div className="portrait">
       <img className="portrait-photo" src="/john-wilson.jpg" alt="John Wilson" width="294" height="336" fetchPriority="high" decoding="async" />
     </div>
+    <span className="work-badge"><span className="work-dot" aria-hidden="true" />Open to work</span>
   </div>;
 }
 
@@ -47,7 +48,16 @@ const careerTitles = ['Chief Technology Officer', 'Solution Architect', 'Seasone
 
 function Introduction() {
   return (
-    <section className="hero wrap" aria-labelledby="intro">
+    <section className="intro-surface" aria-labelledby="intro">
+      <svg className="intro-contours" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" strokeWidth="1">
+          <path d="M104 438C164 313 226 355 306 247S387 85 667 31"/>
+          <path d="M133 447C193 322 254 368 334 260S421 99 678 50"/>
+          <path d="M162 456C222 331 282 381 362 273S455 113 689 69"/>
+          <path d="M191 465C251 340 310 394 390 286S489 127 700 88"/>
+        </g>
+      </svg>
+      <div className="hero wrap">
       <div className="identity">
         <p className="hero-roles">
           <span className="sr-only">{careerTitles.join(', ')}</span>
@@ -65,6 +75,7 @@ function Introduction() {
           <CVLink className="button" />
           <SiteLink className="text-link" href="#portfolio">View my work <Icon name="arrow" /></SiteLink>
         </div>
+      </div>
       </div>
     </section>
   );

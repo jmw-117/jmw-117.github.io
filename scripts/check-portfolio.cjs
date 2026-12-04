@@ -33,7 +33,8 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await js('document.querySelector("#compass-title").textContent'),'Silverspark Compass');
   for(const width of [320,375,768,1280]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:false});
-   assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'),true,'Overflow at '+width);
+   const protruding=await js('[...document.body.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>e.tagName+"."+e.getAttribute("class"))');
+   assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'),true,'Overflow at '+width+' '+protruding.join(', '));
    assert.equal(await js('[...document.querySelectorAll(".project-links a")].every(a=>a.getBoundingClientRect().height>=44)'),true);
   }
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
