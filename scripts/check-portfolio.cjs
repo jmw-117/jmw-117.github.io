@@ -31,7 +31,7 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'});
   for(let i=0;i<120&&!await js('!!document.querySelector("#compass-title")');i++)await pause(120);
   assert.equal(await js('document.querySelector("#compass-title").textContent'),'Silverspark Compass');
-  for(const width of [320,375,768,1280]){
+  for(const width of [320,375,390,430,768,1024,1280,1440,1920]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:false});
    const protruding=await js('[...document.body.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>e.tagName+"."+e.getAttribute("class"))');
    assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'),true,'Overflow at '+width+' '+protruding.join(', '));
@@ -40,6 +40,8 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   assert.equal(await js('getComputedStyle(document.documentElement).scrollBehavior'),'auto');
   assert.equal(await js('document.querySelectorAll(".study").length'),3,'Expected three Job Radar artefacts');
+  assert.deepEqual(await js('[...document.querySelectorAll(".study")].map(el=>el.open)'),[true,false,false]);
+  assert.equal(await js('document.querySelector(".brand span").textContent'),'Executive Resume');
   assert.equal(await js('document.querySelectorAll(".delivery-timeline time").length'),5,'Expected dated milestones for both projects');
   assert.ok(await js('document.querySelector(".compass-film").loop && document.querySelector(".compass-film").muted'),'Expected a silent Compass loop');
   await js('document.querySelector(".command-trigger").click()');
@@ -68,8 +70,18 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
    assert.ok(html.includes('src="/resume.js"'),'Missing navigation enhancement');
   }
   await call('Emulation.setDeviceMetricsOverride',{width:320,height:850,deviceScaleFactor:1,mobile:false});
-  assert.ok(await js('[...document.querySelectorAll("a[href]")].every(a=>a.target==="_blank"&&a.relList.contains("noopener"))'),'Link target');
-  await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/#insights'});
+  assert.ok(await js('[...document.querySelectorAll(".site-header a, .actions a[href^=\\"#\\"], footer a, #insights a, .discipline a")].every(a=>!a.target)'), 'RÃ©sumÃ© navigation should stay in the current tab');
+  assert.ok(await js('[...document.querySelectorAll(".contact-links a, .project-links a, .actions a[type]")].every(a=>a.target==="_blank" && a.relList.contains("noopener"))'), 'Contact, CV and project link targets');
+  assert.ok(await js('document.querySelector(".menu-trigger").getBoundingClientRect().width >= 44 && !document.querySelector(".command-trigger").getClientRects().length'));
+  await js('document.querySelector(".menu-trigger").click()');
+  assert.ok(await js('document.querySelector("#commands").open && !document.querySelector("#command-query").getClientRects().length'));
+  await js(`document.querySelector('.command-results a[href="/#insights"]').click()`);
+  await untilSection();
+  assert.ok(await js('!document.querySelector("#commands").open'));
+  await js('document.querySelector(".story a").click()');
+  for(let i=0;i<50 && !await js('!!document.querySelector(".reader")');i++)await pause(100);
+  assert.ok(await js('location.pathname.startsWith("/insights/") && [...document.querySelectorAll(".reader a")].every(a=>!a.target)'),'Insights reader same-tab navigation');
+  await js('document.querySelector(".back-link").click()');
   await untilSection();
   async function untilSection(){
     for(let i=0;i<40;i++){
@@ -78,7 +90,7 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
     }
     throw Error('Sticky menu covers the Insights target');
   }
-  console.log('Portfolio passed at 320, 375, 768 and 1280px. Keyboard, reduced motion, project links and CV download passed.');
+  console.log('Portfolio passed at nine widths from 320 to 1920px. Keyboard, reduced motion, project links and CV download passed.');
   console.log('Four static insights, return links and mobile sticky menu passed.');
  }finally{ws?.close();browser.kill();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -73,7 +73,7 @@ function Introduction() {
         <p className="availability">Open to CTO, solution architecture and AI transformation roles · Nairobi · remote or relocation.</p>
         <div className="actions">
           <CVLink className="button" />
-          <SiteLink className="text-link" href="#portfolio">View my work <Icon name="arrow" /></SiteLink>
+          <a className="text-link" href="#portfolio">View my work <Icon name="arrow" /></a>
         </div>
       </div>
       </div>
@@ -153,6 +153,6 @@ export default function Home() {
       <Insights />
       <Contact />
     </main>
-    <div className="navy"><footer className="wrap"><span>© {new Date().getFullYear()} John Wilson</span><SiteLink href="#main">Back to top <Icon name="up" /></SiteLink></footer></div>
+    <div className="navy"><footer className="wrap"><span>© {new Date().getFullYear()} John Wilson</span><a href="#main">Back to top <Icon name="up" /></a></footer></div>
   </>;
 }

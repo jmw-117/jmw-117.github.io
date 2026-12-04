@@ -5,6 +5,8 @@
   if (!dialog || !trigger || typeof dialog.showModal !== 'function') return;
   root.classList.add('enhanced-ui');
 
+  const menuTrigger = document.querySelector('.menu-trigger');
+  const mobile = matchMedia('(max-width: 40rem)');
   const search = dialog.querySelector('input');
   const options = [...dialog.querySelectorAll('.command-results li')];
   const theme = dialog.querySelector('.theme-switch');
@@ -26,6 +28,7 @@
   });
 
   let previousFocus;
+  let destination;
   function filter() {
     const term = search.value.trim().toLowerCase();
     for (const option of options) option.hidden = !option.textContent.toLowerCase().includes(term);
@@ -37,9 +40,12 @@
     search.value = '';
     filter();
     dialog.showModal();
-    search.focus();
+    menuTrigger.setAttribute('aria-expanded', 'true');
+    if (mobile.matches) dialog.querySelector('[data-close]').focus(); else search.focus();
   }
   trigger.addEventListener('click', open);
+  menuTrigger.addEventListener('click', open);
+  mobile.addEventListener('change', () => { if (dialog.open) dialog.close(); });
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
@@ -48,9 +54,25 @@
   });
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('a')) dialog.close();
+    const link = event.target.closest('a');
+    if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey &&
+        link.pathname === location.pathname && link.search === location.search) {
+      destination = document.getElementById(link.hash.slice(1));
+    }
+    if (event.target === dialog || link) dialog.close();
   });
-  dialog.addEventListener('close', () => (previousFocus instanceof HTMLElement && previousFocus !== document.body ? previousFocus : trigger).focus());
+  dialog.addEventListener('close', () => {
+    menuTrigger.setAttribute('aria-expanded', 'false');
+    if (destination) {
+      if (!destination.hasAttribute('tabindex')) destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
+      destination = null;
+    } else {
+      const fallback = mobile.matches ? menuTrigger : trigger;
+      const opener = previousFocus instanceof HTMLElement && previousFocus !== document.body && previousFocus.getClientRects().length ? previousFocus : fallback;
+      opener.focus({ preventScroll: true });
+    }
+  });
   search.addEventListener('input', filter);
   dialog.addEventListener('keydown', event => {
     const links = options.filter(option => !option.hidden).map(option => option.querySelector('a'));

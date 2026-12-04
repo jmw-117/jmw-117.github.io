@@ -3,6 +3,7 @@ import { Timeline } from './timeline';
 const studies = [
   {
     kind: 'Reference architecture', title: 'From discovery to a verified record',
+    outcome: 'All 17 vacancies in the prepared report matched a unique tracker record.',
     question: 'Where does a vacancy become safe to report?',
     steps: ['Discover', 'Reserve', 'Read back'],
     detail: 'The scheduled workflow retrieves public listings and resolves their identity against the Tracker. A verified reservation makes a vacancy eligible for the report. The Scorecard measures source coverage and outcomes separately.',
@@ -10,6 +11,7 @@ const studies = [
   },
   {
     kind: 'Decision record · ADR-003', title: 'One vacancy, one reporting day',
+    outcome: 'The same run filtered out 10 duplicate listings before preparing the report.',
     question: 'How do you suppress repeats and still recognise a vacancy tomorrow?',
     steps: ['Resolve identity', 'Check EAT date', 'Admit or hold'],
     detail: 'The same role can arrive through several sources or recur in a later run. Job Radar compares its canonical identity with reservations for the same East Africa Time calendar date. An uncertain match is held for review.',
@@ -17,6 +19,7 @@ const studies = [
   },
   {
     kind: 'Operating model', title: 'Separate an archive from a publication',
+    outcome: 'The archive held all 17 records. Delivery stayed unconfirmed while the workflow waited for a receipt.',
     question: 'What can an operator prove after a partial run?',
     steps: ['Verify archive', 'Check delivery', 'Record outcome'],
     detail: 'A saved report establishes an archive. Publication requires separate positive evidence. The operating records retain coverage gaps, reservations and delivery state so an operator can reconcile an interrupted run.',
@@ -35,9 +38,9 @@ function StudyDiagram({ index }: { index: number }) {
 export function JobRadar() {
   return <div className="radar wrap" id="job-radar">
     <p className="eyebrow">Architecture portfolio</p><h2>Job Radar</h2>
-    <p className="radar-intro">Three design decisions behind a workflow that finds, verifies and reports job opportunities.</p>
-    <div className="study-grid">{studies.map((study,index)=><details className="study" key={study.title}>
-      <summary><span className="study-kind">{study.kind}</span><StudyDiagram index={index}/><strong>{study.title}</strong><span className="study-action">Explore the design <span className="disclosure-sign" aria-hidden="true"/></span></summary>
+    <p className="radar-intro">Three design decisions, illustrated by one recorded run on 3 December 2026.</p>
+    <div className="study-grid">{studies.map((study,index)=><details className="study" key={study.title} open={index === 0}>
+      <summary><span className="study-kind">{study.kind}</span><StudyDiagram index={index}/><span className="study-heading"><strong>{study.title}</strong><span className="study-outcome">{study.outcome}</span></span><span className="study-action">Explore the design <span className="disclosure-sign" aria-hidden="true"/></span></summary>
       <div className="study-body">
         <ol aria-label="Workflow stages">{study.steps.map(step=><li key={step}>{step}</li>)}</ol>
         <dl className="case-story">
