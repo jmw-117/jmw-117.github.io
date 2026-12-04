@@ -12,6 +12,7 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
    const name=route.endsWith('/') ? route.slice(1)+'index.html' : route.slice(1);
    const file=path.join(dist,name);
    if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+   if(name.endsWith('.js'))res.setHeader('Content-Type','text/javascript');
    if(name.endsWith('html'))res.setHeader('Content-Type','text/html; charset=utf-8');
    fs.createReadStream(file).pipe(res);
  });
@@ -32,13 +33,20 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   assert.equal(await js('document.querySelector("#compass-title").textContent'),'Silverspark Compass');
   for(const width of [320,375,768,1280]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:850,deviceScaleFactor:1,mobile:false});
-   assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'),true,'Overflow at '+width);
+   const protruding=await js('[...document.body.querySelectorAll("*")].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>e.tagName+"."+e.getAttribute("class"))');
+   assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'),true,'Overflow at '+width+' '+protruding.join(', '));
    assert.equal(await js('[...document.querySelectorAll(".project-links a")].every(a=>a.getBoundingClientRect().height>=44)'),true);
   }
   await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   assert.equal(await js('getComputedStyle(document.documentElement).scrollBehavior'),'auto');
+  assert.equal(await js('document.querySelectorAll(".study").length'),3,'Expected three Job Radar artefacts');
+  assert.equal(await js('document.querySelectorAll(".delivery-timeline time").length'),5,'Expected dated milestones for both projects');
+  assert.ok(await js('document.querySelector(".compass-film").loop && document.querySelector(".compass-film").muted'),'Expected a silent Compass loop');
+  await js('document.querySelector(".command-trigger").click()');
+  assert.ok(await js('document.querySelector("#commands").open'),'Navigation search did not open');
+  await js('document.querySelector("#commands").close()');
   assert.equal(await js('getComputedStyle(document.querySelector(".role-cycle > span")).opacity'),'1','Primary title is hidden with reduced motion');
-  assert.equal(await js('document.querySelector(".contact-email").textContent.trim()'),'Email John');
+  assert.equal(await js('document.querySelector(".contact-email span").textContent.trim()'),'Email John');
   let found=false;
   for(let i=0;i<30;i++){
    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',windowsVirtualKeyCode:9});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',windowsVirtualKeyCode:9});
@@ -47,7 +55,7 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   assert.ok(found,'Compass link is unreachable by keyboard');
   assert.equal(await js('document.activeElement.matches(":focus-visible")'),true);
   assert.equal(await js('document.querySelector(".project-links a:last-child").href'),'https://github.com/jmw-117/compass-web');
-  const cv=await js('document.querySelector("a[download]").href');assert.equal((await fetch(cv)).status,200);
+  const cv=await js('document.querySelector(".actions a[type]").href');assert.equal((await fetch(cv)).status,200);
   const stories=await js('[...document.querySelectorAll(".story a")].map(link=>({href:link.href,title:link.querySelector("h3").textContent}))');
   assert.equal(stories.length,4,'Expected four original insights');
   for(const {href,title} of stories){
@@ -56,11 +64,20 @@ const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
    const html=await response.text();
    assert.ok(html.includes('<h1>'+title+'</h1>'),title);
    assert.ok(html.includes('href="/#insights"'),'Missing return link in '+href);
-   assert.ok(!html.includes('<script'),'Unexpected client script in '+href);
+   assert.equal((html.match(/<script\b/g)||[]).length,1,'Unexpected script count in '+href);
+   assert.ok(html.includes('src="/resume.js"'),'Missing navigation enhancement');
   }
   await call('Emulation.setDeviceMetricsOverride',{width:320,height:850,deviceScaleFactor:1,mobile:false});
-  await js('document.querySelector(".site-header nav a[href=\\"#insights\\"]").click()');
-  assert.equal(await js('document.querySelector("#insights").getBoundingClientRect().top >= document.querySelector(".site-header").getBoundingClientRect().bottom - 1'),true,'Sticky menu covers Insights on mobile');
+  assert.ok(await js('[...document.querySelectorAll("a[href]")].every(a=>a.target==="_blank"&&a.relList.contains("noopener"))'),'Link target');
+  await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/#insights'});
+  await untilSection();
+  async function untilSection(){
+    for(let i=0;i<40;i++){
+      if(await js('location.hash==="#insights" && Math.abs(document.querySelector("#insights").getBoundingClientRect().top-document.querySelector(".site-header").offsetHeight-16)<4'))return;
+      await pause(100);
+    }
+    throw Error('Sticky menu covers the Insights target');
+  }
   console.log('Portfolio passed at 320, 375, 768 and 1280px. Keyboard, reduced motion, project links and CV download passed.');
   console.log('Four static insights, return links and mobile sticky menu passed.');
  }finally{ws?.close();browser.kill();server.close();}

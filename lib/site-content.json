@@ -9,9 +9,36 @@
   "cv": "/John_Wilson_CV.pdf?v=20261203",
   "article": "https://businessnews.com.my/architecture-financial-trust-ai/",
   "careers": [
-    {"company":"ImBalance ApS","logo":"/imbalance.png","role":"Chief Technology Officer","dates":"Aug 2023 – Present","summary":"AI wellbeing platforms. Architecture, strategy and delivery."},
-    {"company":"SEB","logo":"/seb.jpg","role":"Technical Lead & Senior Software Developer","dates":"May 2017 – Jun 2023","summary":"Enterprise banking portals and cloud modernisation."},
-    {"company":"IRIS Corporation","logo":"/iris.jpg","role":"Software Developer","dates":"Aug 2013 – Apr 2017","summary":"National identity, e-passport and smart-card systems."}
+    {
+      "company": "ImBalance ApS",
+      "logo": "/imbalance.png",
+      "role": "Chief Technology Officer",
+      "dates": "Aug 2023 – Present",
+      "summary": "Direct end-to-end solution architecture, platform vision, and technology direction for an AI-native digital wellbeing platform, orchestrating LLM integrations, agentic workflows, and secure Microservices backend.",
+      "result": "Lead an 8-person cross-functional engineering team, establishing agile execution practices, automated testing, and CI/CD pipelines that accelerated feature delivery speed by 35%."
+    },
+    {
+      "company": "Skandinaviska Enskilda Banken (SEB)",
+      "logo": "/seb.jpg",
+      "role": "Senior Software Developer / Front-End & DevOps Technical Lead",
+      "dates": "May 2017 – Jun 2023",
+      "summary": "Led design and front-end architecture for mobile-first enterprise banking portals supporting SEB’s life and pension business in Sweden ($300M USD market domain).",
+      "result": "Engineered reusable micro-frontend design libraries and UI component frameworks adopted bank-wide, reducing frontend engineering overhead and accelerating time-to-market."
+    },
+    {
+      "company": "IRIS Corporation Berhad",
+      "logo": "/iris.jpg",
+      "role": "Senior Software Developer",
+      "dates": "Aug 2013 – Apr 2017",
+      "summary": "Contributed solution engineering for a $30M USD national e-ticketing smart-card program and led ISO/ICAO standards implementations for a $65M USD national e-passport initiative.",
+      "result": "Architected migration of legacy Classic ASP systems to modern .NET/C# architectures, authoring system design specs and technical risk estimates."
+    }
   ],
-  "certifications": ["Microsoft Azure Solutions Architect", "Google Cloud Platform (GCP)", "Databricks Gen-AI Fundamentals", "Databricks AI Agents Fundamentals", "Certified SAFe 4 Scrum Master"]
+  "certifications": [
+    "Microsoft Azure Solutions Architect",
+    "Google Cloud Platform (GCP)",
+    "Databricks Gen-AI Fundamentals",
+    "Databricks AI Agents Fundamentals",
+    "Certified SAFe 4 Scrum Master"
+  ]
 }

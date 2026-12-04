@@ -1,3 +1,4 @@
+import { SiteLink } from './site-link';
 const disciplines = [
   { id: 'ai', name: 'AI Platforms', short: 'Ground an answer in evidence.', stack: 'Agentic AI · RAG · MCP',
     detail: 'A useful assistant retrieves the policy that applied to the customer, checks its scope and hands unclear cases to a person with the evidence attached.',
@@ -15,25 +16,26 @@ function Diagram({ item }: { item: typeof disciplines[number] }) {
     <svg viewBox="0 0 360 132" aria-hidden="true" focusable="false" fill="none">
       <g className="diagram-guide"><path d="M0 28H360M0 66H360M0 104H360M68 0v132m112-132v132m112-132v132" /></g>
       {item.id === 'ai' && <g className="diagram-ink">
-        <path d="M33 43h46l18 10H51zm0 13 18 10h46m-64 3 18 10h46M98 61h36q12 0 17-7l13-15m-65 28h30q11 0 19 8l16 16"/>
-        <path className="diagram-fill" d="m180 41 24 25-24 25-24-25z"/>
-        <path d="M205 66h58m-7-6 7 6-7 6"/><circle cx="292" cy="66" r="21"/><path d="m282 66 7 7 14-15"/>
+        <path data-stage="0" d="M33 43h46l18 10H51zm0 13 18 10h46m-64 3 18 10h46M98 61h36q12 0 17-7l13-15m-65 28h30q11 0 19 8l16 16"/>
+        <path data-stage="1" className="diagram-fill" d="m180 41 24 25-24 25-24-25z"/>
+        <g data-stage="2"><path d="M205 66h58m-7-6 7 6-7 6"/><circle cx="292" cy="66" r="21"/><path d="m282 66 7 7 14-15"/></g>
       </g>}
       {item.id === 'cloud' && <g className="diagram-ink">
-        <circle cx="68" cy="66" r="15"/><circle className="diagram-fill" cx="68" cy="66" r="5"/>
+        <g data-stage="0"><circle cx="68" cy="66" r="15"/><circle className="diagram-fill" cx="68" cy="66" r="5"/></g>
         <path d="M83 66h23c21 0 21-31 42-31h72c17 0 17 31 38 31h20"/>
-        <path className="diagram-dashed" d="M104 66c24 0 21 30 44 30h72c19 0 19-30 40-30"/>
+        <path data-stage="1" className="diagram-dashed" d="M104 66c24 0 21 30 44 30h72c19 0 19-30 40-30"/>
         <rect className="diagram-fill" x="161" y="26" width="38" height="18" rx="3"/><rect x="161" y="87" width="38" height="18" rx="3"/>
-        <path d="M277 59h29v14h-29z"/>
+        <path data-stage="2" d="M277 59h29v14h-29z"/>
       </g>}
       {item.id === 'team' && <g className="diagram-ink">
         <path d="M81 59h78m40 0h74m-7-6 7 6-7 6"/><rect x="54" y="45" width="28" height="28" rx="3"/>
-        <path d="m60 59 6 6 10-12"/><circle className="diagram-fill" cx="180" cy="59" r="16"/>
-        <circle cx="292" cy="59" r="16"/><path d="m284 59 6 6 10-12"/>
+        <path data-stage="0" d="m60 59 6 6 10-12"/><circle data-stage="1" className="diagram-fill" cx="180" cy="59" r="16"/>
+        <g data-stage="2"><circle cx="292" cy="59" r="16"/><path d="m284 59 6 6 10-12"/></g>
         <path className="diagram-dashed" d="M180 76v7q0 14-14 14H84q-16 0-16-14v-4m-5 5 5-5 5 5"/>
       </g>}
+      <g className="step-lights">{[68,180,292].map((x,i)=><circle key={x} data-stage={i} cx={x} cy="119" r="3" />)}</g>
     </svg>
-    <figcaption>{item.steps.map(step => <span key={step}>{step}</span>)}</figcaption>
+    <figcaption>{item.steps.map((step,i) => <span data-stage={i} key={step}>{step}</span>)}</figcaption>
   </figure>;
 }
 
@@ -50,7 +52,7 @@ export function Expertise() {
           </svg><span>{item.name}</span>
           <span className="discipline-short">{item.short}</span><span className="disclosure-sign" aria-hidden="true" /></summary>
           <div className="discipline-panel"><div><p>{item.detail}</p><p className="tools-line">{item.stack}</p>
-            <a className="editorial-link" href={item.link}>{item.linkLabel} <span aria-hidden="true">→</span></a>
+            <SiteLink className="editorial-link" href={item.link}>{item.linkLabel} <span aria-hidden="true">→</span></SiteLink>
           </div><Diagram item={item}/></div>
         </details>)}</div>
     </div>

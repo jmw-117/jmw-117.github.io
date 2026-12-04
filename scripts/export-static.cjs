@@ -48,7 +48,7 @@ function writePage({route, title, description, image, imageAlt, type, body}) {
 <meta property="og:url" content="${canonical}"><meta property="og:locale" content="en_GB">
 <meta property="og:image" content="${content.origin}${image}"><meta property="og:image:alt" content="${escape(imageAlt)}">
 <meta name="twitter:card" content="${type === 'article' ? 'summary_large_image' : 'summary'}"><meta name="theme-color" content="#0e1828">
-<link rel="icon" href="/favicon.svg"><style>${css}</style></head><body>${renderToStaticMarkup(body)}</body></html>`;
+<link rel="icon" href="/favicon.svg"><style>${css}</style><script src="/resume.js" defer></script></head><body>${renderToStaticMarkup(body)}</body></html>`;
   const directory = path.join(out, route);
   fs.mkdirSync(directory, {recursive:true});
   fs.writeFileSync(path.join(directory, 'index.html'), html);
@@ -62,7 +62,7 @@ for (const article of articles) {
   writePage({route:articlePath(article.slug), title:article.title + ' | John Wilson', description:article.summary,
     image:'/editorial/' + article.art + '-1024.webp', imageAlt:article.alt, type:'article', body:React.createElement(InsightPage, {article})});
 }
-const assets = ['favicon.svg', 'iris.jpg', 'seb.jpg', 'imbalance.png', 'staffordshire-2.png', 'John_Wilson_CV.pdf', 'john-wilson.jpg', 'compass-profile.webp', 'compass-profile-mobile.webp', '_headers'];
+const assets = ['favicon.svg', 'iris.jpg', 'seb.jpg', 'imbalance.png', 'staffordshire-2.png', 'John_Wilson_CV.pdf', 'john-wilson.jpg', 'compass-profile.webp', 'resume.js', 'compass-assessment.mp4', 'compass-profile-mobile.webp', '_headers'];
 for (const file of assets) fs.copyFileSync(path.join(root, 'public', file), path.join(out, file));
 fs.cpSync(path.join(root, 'public/editorial'), path.join(out, 'editorial'), {recursive:true});
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${content.origin}/sitemap.xml\n`);
