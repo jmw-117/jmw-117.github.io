@@ -9,3 +9,7 @@
 - Check page types with `node node_modules/typescript/bin/tsc --noEmit --jsx react-jsx --moduleResolution bundler --module esnext --target es2018 --esModuleInterop --resolveJsonModule --skipLibCheck --strict app/page.tsx app/layout.tsx`.
 - Rebuild tracked `dist/` before committing. Release authorised changes through a pull request from `codex` to `main`; `.github/workflows/pages.yml` builds and publishes `dist/` only from `main`.
 - Verify the live URL after deployment. Keep the local checkout on `codex`. When branch synchronisation is requested, fast-forward all five branches to the released commit without force-pushing or discarding branch-specific work.
+
+<!-- silverspark-governance -->
+For authorized work, read .agents/silverspark/AGENTS.md, .agents/silverspark/doctrine/EXECUTION_CONTRACT.md and .agents/silverspark/governance/policy.md. Preserve project-specific requirements and delegated authority; resolve material conflicts before acting. Load relevant original doctrine clauses and canonical skills as needed. Paths in the bundled contract are relative to .agents/silverspark unless referring to project state.
+<!-- /silverspark-governance -->
